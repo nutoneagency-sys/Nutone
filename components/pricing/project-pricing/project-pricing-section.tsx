@@ -42,6 +42,15 @@ export function ProjectPricingSection() {
               <ProjectPricingTierCard key={item.id} item={item} />
             ))}
           </div>
+
+          {websitesCategory.footnote && (
+            <p
+              data-pricing-reveal=""
+              className="mt-7 flex items-center gap-4 border-l-2 border-signal-blue pl-5 text-[14.5px] font-medium leading-[1.6] text-ink-secondary sm:max-w-[960px] sm:text-[15px]"
+            >
+              {websitesCategory.footnote}
+            </p>
+          )}
         </div>
 
         {/* Group 2: Web Applications & Platforms — Airy -> Cobalt -> Midnight crescendo */}
@@ -49,6 +58,7 @@ export function ProjectPricingSection() {
           <ProjectPricingCategoryHeader
             label={platformsCategory.label}
             countLabel={platformsCategory.shortLabel}
+            subtitle={platformsCategory.subtitle}
           />
           <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
             {platformsCategory.items.map((item, idx) => (

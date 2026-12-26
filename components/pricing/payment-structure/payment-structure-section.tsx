@@ -1,5 +1,6 @@
 import { PAYMENT_STRUCTURE } from "@/lib/pricing";
 import { PricingSectionHeader } from "../pricing-section-header";
+import { PaymentStructureMilestones } from "./payment-structure-milestones";
 import { PaymentStructureNote } from "./payment-structure-note";
 import { PaymentStructureTimeline } from "./payment-structure-timeline";
 
@@ -21,7 +22,17 @@ export function PaymentStructureSection() {
         />
 
         <div className="mt-14 sm:mt-16">
-          <PaymentStructureTimeline milestones={PAYMENT_STRUCTURE.milestones} />
+          <PaymentStructureTimeline
+            label={PAYMENT_STRUCTURE.standardLabel}
+            meta={PAYMENT_STRUCTURE.standardMeta}
+            milestones={PAYMENT_STRUCTURE.milestones}
+          />
+          <PaymentStructureMilestones
+            label={PAYMENT_STRUCTURE.milestoneTermLabel}
+            meta={PAYMENT_STRUCTURE.milestoneTermMeta}
+            description={PAYMENT_STRUCTURE.milestoneTermNote}
+            milestones={PAYMENT_STRUCTURE.longTermMilestones}
+          />
           <PaymentStructureNote note={PAYMENT_STRUCTURE.note} />
         </div>
       </div>

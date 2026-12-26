@@ -328,6 +328,10 @@
   --shadow-glow-navy: var(--glow-navy-sm);
 }
 
+html {
+  scroll-padding-top: 84px;
+}
+
 html,
 body {
   background-color: var(--color-canvas);

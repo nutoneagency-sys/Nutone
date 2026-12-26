@@ -46,9 +46,9 @@ export const APPROACH_PROCESS_STAGES: ApproachProcessStage[] = [
     total: "06",
     title: "Onboarding & Planning",
     description:
-      "Execution starts only after written agreement on scope, price, and timeline plus receipt of the 50% deposit.",
+      "Execution starts only after written agreement on scope, price, timeline, and payment schedule plus receipt of the initial payment.",
     bullets: [
-      "Formal agreement and 50% deposit.",
+      "Formal agreement & initial payment (50% or milestone 1).",
       "Organizing Notion, GitHub, and Drive.",
       "Finalizing milestones and assets.",
     ],
@@ -65,7 +65,7 @@ export const APPROACH_PROCESS_STAGES: ApproachProcessStage[] = [
     bullets: [
       "Custom UI/UX included in delivery.",
       "Developing core features and flows.",
-      "Two free revision rounds per stage.",
+      "Structured revision rounds per package.",
     ],
     outcome: "A built digital product ready for review.",
     side: "right",
@@ -91,9 +91,9 @@ export const APPROACH_PROCESS_STAGES: ApproachProcessStage[] = [
     total: "06",
     title: "Delivery & Handover",
     description:
-      "Following the 50% final payment, we hand over files, agreed access, and ownership of the delivered code.",
+      "Following final payment (50% or final milestone), we hand over files, agreed access, and ownership of the delivered code.",
     bullets: [
-      "50% final payment prior to handover.",
+      "Final payment prior to handover.",
       "Code ownership and access transferred.",
       "30-day bug warranty within scope.",
     ],

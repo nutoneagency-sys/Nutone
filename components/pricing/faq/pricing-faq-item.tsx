@@ -69,7 +69,7 @@ export function PricingFaqItem({
         )}
       >
         <div className="overflow-hidden">
-          <p className="pb-6 pl-[2.375rem] pr-4 text-[15px] font-medium leading-[1.68] text-ink-secondary sm:pb-7 sm:pl-[3rem] sm:pr-14 sm:text-[16px]">
+          <p className="whitespace-pre-line pb-6 pl-[2.375rem] pr-4 text-[15px] font-medium leading-[1.68] text-ink-secondary sm:pb-7 sm:pl-[3rem] sm:pr-14 sm:text-[16px]">
             {item.answer}
           </p>
         </div>

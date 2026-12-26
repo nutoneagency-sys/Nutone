@@ -92,7 +92,7 @@ export function FinalCtaProjectModal({
           variant="success"
           ariaModal
           title="Project Brief Preview Ready"
-          description="Next steps: discovery, scope proposal, agreement, and 50% deposit."
+          description="Next steps: discovery, scope proposal, agreement, and initial payment."
           primaryActionLabel="Done"
           onClose={handleClose}
           onPrimaryAction={handleClose}
@@ -187,7 +187,8 @@ export function FinalCtaProjectModal({
               Preview only &mdash; no data is sent yet. Official communication
               is via WhatsApp Business (target reply: 24h on business days; no
               instant reply after hours). Execution starts only after written
-              agreement and 50% deposit.
+              agreement and initial payment (50% upfront / 50% before handover,
+              or agreed milestones for projects over 1 month).
             </Alert>
 
             <Button

@@ -9,7 +9,7 @@ export function PaymentStructureNote({ note }: PaymentStructureNoteProps) {
     <div
       role="note"
       data-pricing-reveal=""
-      className="mx-auto mt-14 flex max-w-[780px] flex-col items-center gap-3 border-y border-navy/10 px-4 py-5 text-center sm:flex-row sm:justify-center sm:gap-3.5 sm:text-left"
+      className="mx-auto mt-14 flex max-w-[820px] flex-col items-center gap-3 border-y border-navy/10 px-4 py-5 text-center sm:mt-16 sm:flex-row sm:justify-center sm:gap-3.5 sm:text-left"
     >
       <FileCheck2
         size={18}

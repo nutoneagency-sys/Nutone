@@ -24,8 +24,10 @@ export function PricingPrinciplesSection() {
         <div className="mt-10 max-w-[980px] sm:mt-12">
           <PricingPrinciplesList principles={PRICING_PRINCIPLES.principles} />
           <PricingShopifyClarification
-            label={PRICING_PRINCIPLES.shopifyClarificationLabel}
-            message={PRICING_PRINCIPLES.shopifyClarification}
+            id="third-party-costs"
+            tone="warning"
+            label={PRICING_PRINCIPLES.thirdPartyNoteLabel}
+            message={PRICING_PRINCIPLES.thirdPartyNote}
           />
         </div>
       </div>

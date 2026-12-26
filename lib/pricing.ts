@@ -10,6 +10,11 @@ export interface PricingHeroWaveNode {
   align: "left" | "center" | "right";
 }
 
+export interface PricingBulletItem {
+  text: string;
+  excluded?: boolean;
+}
+
 export interface ProjectPricingItem {
   id: string;
   index: string;
@@ -17,6 +22,10 @@ export interface ProjectPricingItem {
   price: string;
   priceLabel?: string;
   description?: string;
+  scopeSummary?: string;
+  highlightsHeading?: string;
+  highlights?: PricingBulletItem[];
+  timeline?: string;
   waveVariant: PricingWaveVariant;
   /** Optional smooth-scroll reference to an on-page scope note */
   noteHref?: string;
@@ -28,6 +37,7 @@ export interface ProjectPricingCategory {
   id: string;
   label: string;
   shortLabel: string;
+  subtitle?: string;
   items: ProjectPricingItem[];
   footnote?: string;
 }
@@ -64,6 +74,7 @@ export interface MonthlyCarePlan {
   hoursDisplay: string;
   hoursLabel: string;
   maxHours: number;
+  highlights?: string[];
   featured?: boolean;
 }
 
@@ -113,11 +124,41 @@ export const PRICING_HERO = {
   secondaryCta: "Start Your Project",
   visualCaption: "Indicative starting points by scope & complexity",
   waveNodes: [
-    { id: "node-landing", label: "Landing Page", price: "$250+", t: 0.08, align: "left" },
-    { id: "node-business", label: "Business Site", price: "$600+", t: 0.28, align: "center" },
-    { id: "node-cms", label: "Website + CMS", price: "$1,200+", t: 0.49, align: "center" },
-    { id: "node-mvp", label: "Web App / MVP", price: "$2,500+", t: 0.71, align: "center" },
-    { id: "node-enterprise", label: "Enterprise / Portal", price: "$4,500+", t: 0.92, align: "right" },
+    {
+      id: "node-landing",
+      label: "Landing Page",
+      price: "$250+",
+      t: 0.08,
+      align: "left",
+    },
+    {
+      id: "node-business",
+      label: "Business Site",
+      price: "$600+",
+      t: 0.28,
+      align: "center",
+    },
+    {
+      id: "node-cms",
+      label: "Website + CMS",
+      price: "$1,200+",
+      t: 0.49,
+      align: "center",
+    },
+    {
+      id: "node-mvp",
+      label: "Web App / MVP",
+      price: "$2,500+",
+      t: 0.71,
+      align: "center",
+    },
+    {
+      id: "node-enterprise",
+      label: "Enterprise / Portal",
+      price: "$7,000+",
+      t: 0.92,
+      align: "right",
+    },
   ] satisfies PricingHeroWaveNode[],
 } as const;
 
@@ -139,55 +180,111 @@ export const PROJECT_PRICING = {
           title: "Landing Pages",
           price: "$250+",
           priceLabel: "Starting from",
-          description: "Portfolio Websites included.",
+          description: "Focused landing or portfolio page.",
+          highlightsHeading: "Key scope",
+          highlights: [
+            { text: "1 page — up to 7 sections" },
+            { text: "Portfolio websites in the same tier" },
+            { text: "Contact / Enquiry form" },
+            { text: "Basic SEO (title/meta, sitemap)" },
+            { text: "Basic analytics" },
+            { text: "1 revision round" },
+          ],
+          timeline: "Timeline: 3–5 days (if materials are ready)",
           waveVariant: "one",
           ctaLabel: "Request Quote",
         },
         {
           id: "business-websites",
           index: "02",
-          title: "Business Websites",
+          title: "Business / Corporate Websites",
           price: "$600+",
           priceLabel: "Starting from",
-          description: "Corporate & business websites.",
+          description: "Professional corporate web presence.",
+          highlightsHeading: "Key scope",
+          highlights: [
+            { text: "Up to 4 pages" },
+            { text: "Contact forms" },
+            { text: "On-page SEO for all pages (basics)" },
+            { text: "Analytics + form event tracking" },
+            { text: "2 revision rounds" },
+          ],
+          timeline: "Timeline: 7–14 days",
           waveVariant: "two",
           ctaLabel: "Request Quote",
         },
         {
           id: "website-cms",
           index: "03",
-          title: "Website + CMS",
+          title: "Website + CMS Dashboard",
           price: "$1,200+",
           priceLabel: "Starting from",
-          description: "Website with management dashboard.",
+          description: "Editable site with content dashboard.",
+          highlightsHeading: "Key scope",
+          highlights: [
+            { text: "Up to 8 pages" },
+            { text: "All business site features per scope" },
+            { text: "CMS dashboard" },
+            { text: "Content & media management" },
+            { text: "Blog / News when needed" },
+            { text: "User Authentication & Admin Access" },
+            { text: "3 revision rounds" },
+          ],
+          timeline: "Timeline: 7–14 days",
           waveVariant: "three",
           ctaLabel: "Request Quote",
         },
         {
           id: "shopify-stores",
           index: "04",
-          title: "Shopify Stores",
+          title: "Shopify E-commerce",
           price: "$1,300+",
           priceLabel: "Starting from",
-          description: "E-commerce storefronts.",
+          description: "Storefront built to showcase and sell.",
+          highlightsHeading: "Key scope",
+          highlights: [
+            { text: "Custom Shopify storefront" },
+            { text: "Product & collection pages" },
+            { text: "Store structure & navigation" },
+            { text: "Payment gateway integration" },
+            { text: "Shipping configuration" },
+            { text: "Cart & checkout setup" },
+            { text: "3 revision rounds" },
+          ],
+          timeline: "Timeline: 7–14 days",
           waveVariant: "four",
-          noteHref: "#shopify-clarification",
-          noteLabel: "See Shopify scope note",
           ctaLabel: "Request Quote",
         },
       ],
+      footnote:
+        "Third-Party Services & Additional Costs: Third-party subscriptions, paid tools, licenses, and external service fees are covered by the client. Integrations and advanced custom functionality are scoped separately based on project requirements.",
     },
     {
       id: "web-applications-platforms",
       label: "WEB APPLICATIONS & PLATFORMS",
       shortLabel: "03 Platform Levels",
+      subtitle:
+        "Levels are scoped by system complexity and required functionality — not by page count.",
       items: [
         {
           id: "web-app-mvp",
           index: "Level 01",
-          title: "Web App / MVP — Level 1",
+          title: "Web App / MVP",
           price: "$2,500+",
-          priceLabel: "Starting from",
+          priceLabel: "CORE PRODUCT DEVELOPMENT",
+          scopeSummary: "Initial web app to launch and validate.",
+          highlightsHeading: "Level scope",
+          highlights: [
+            { text: "Core application features & functionality" },
+            { text: "User authentication & account management" },
+            { text: "Interactive user dashboard" },
+            { text: "Essential database architecture" },
+            { text: "Core business logic & API integration" },
+            { text: "Basic admin interface" },
+            { text: "4 revision rounds + staging" },
+            { text: "30-day bug warranty" },
+          ],
+          timeline: "Timeline: 2–4 weeks",
           waveVariant: "one",
           ctaLabel: "Discuss Scope",
         },
@@ -195,8 +292,22 @@ export const PROJECT_PRICING = {
           id: "advanced-platform",
           index: "Level 02",
           title: "Advanced Platform",
-          price: "$3,000–$3,800+",
-          priceLabel: "Starting range",
+          price: "$4,200+",
+          priceLabel: "ADVANCED WORKFLOWS & MANAGEMENT",
+          scopeSummary: "Platforms for ops, users, and workflows.",
+          highlightsHeading: "Level scope",
+          highlights: [
+            { text: "Advanced role-based accounts & permissions" },
+            { text: "Advanced user & admin dashboards" },
+            { text: "Management tools & operational controls" },
+            { text: "Custom APIs & third-party integrations" },
+            { text: "Advanced business logic & data processing" },
+            { text: "Multiple interconnected workflows" },
+            { text: "Advanced data management" },
+            { text: "4 revision rounds + staging" },
+            { text: "30-day bug warranty" },
+          ],
+          timeline: "Timeline: 4–8 weeks",
           waveVariant: "two",
           ctaLabel: "Discuss Scope",
         },
@@ -204,8 +315,22 @@ export const PROJECT_PRICING = {
           id: "enterprise-portal",
           index: "Level 03",
           title: "Enterprise / Portal",
-          price: "$4,500+",
-          priceLabel: "Starting from",
+          price: "$7,000+",
+          priceLabel: "COMPLEX DIGITAL SYSTEMS",
+          scopeSummary: "Complex systems and multi-role portals.",
+          highlightsHeading: "Level scope",
+          highlights: [
+            { text: "Granular roles & permissions" },
+            { text: "Dedicated portals for multiple user groups" },
+            { text: "Advanced authentication & access control" },
+            { text: "Complex workflows & automation" },
+            { text: "Advanced data architecture & management" },
+            { text: "Enterprise API & third-party integrations" },
+            { text: "Scalability, security & performance optimization" },
+            { text: "4 revision rounds + staging" },
+            { text: "30-day bug warranty" },
+          ],
+          timeline: "Timeline: confirmed in proposal",
           waveVariant: "three",
           ctaLabel: "Discuss Scope",
         },
@@ -316,6 +441,12 @@ export const MONTHLY_CARE = {
       hoursDisplay: "1 Hour",
       hoursLabel: "Monthly support",
       maxHours: 6,
+      highlights: [
+        "Maintenance & minor content updates",
+        "Technical support (up to 1 hr / mo)",
+        "UptimeRobot uptime monitoring",
+        "Ideal for simple live websites",
+      ],
     },
     {
       id: "growth",
@@ -327,6 +458,12 @@ export const MONTHLY_CARE = {
       hoursDisplay: "3 Hours",
       hoursLabel: "Monthly support",
       maxHours: 6,
+      highlights: [
+        "Maintenance & minor content updates",
+        "Technical support (up to 3 hrs / mo)",
+        "UptimeRobot uptime monitoring",
+        "Suited for evolving business sites",
+      ],
       featured: true,
     },
     {
@@ -339,6 +476,12 @@ export const MONTHLY_CARE = {
       hoursDisplay: "6 Hours",
       hoursLabel: "Shared hours",
       maxHours: 6,
+      highlights: [
+        "Maintenance & minor updates",
+        "6 shared support hours per month",
+        "UptimeRobot uptime monitoring",
+        "Suited for active apps & stores",
+      ],
     },
   ] satisfies MonthlyCarePlan[],
   includedHeading: "Included:",
@@ -357,10 +500,13 @@ export const MONTHLY_CARE = {
 } as const;
 
 export const PAYMENT_STRUCTURE = {
-  eyebrow: "Payment Structure",
+  eyebrow: "Payment Terms",
   titlePrefix: "Simple. Clear.",
   titleAccent: "Structured.",
-  subtitle: "A straightforward payment structure for every project.",
+  subtitle:
+    "Our standard payment structure is 50% upfront and 50% before final handover.",
+  standardLabel: "Standard Projects",
+  standardMeta: "Up to 1 month",
   milestones: [
     {
       id: "initial-deposit",
@@ -375,7 +521,37 @@ export const PAYMENT_STRUCTURE = {
       description: "After completion, before final handover.",
     },
   ] satisfies PaymentMilestone[],
-  note: "Project execution begins only after the scope, price, timeline, and agreement are confirmed and the deposit is received.",
+  milestoneTermLabel: "Projects Over One Month",
+  milestoneTermMeta: "Milestone-based",
+  milestoneTermNote:
+    "For projects extending beyond one month, payments are divided into agreed project milestones, with each payment due upon completion of its respective milestone.",
+  longTermMilestones: [
+    {
+      id: "milestone-01",
+      index: "01",
+      title: "Milestone 1",
+      caption: "Agreed in proposal",
+    },
+    {
+      id: "milestone-02",
+      index: "02",
+      title: "Milestone 2",
+      caption: "Due upon completion",
+    },
+    {
+      id: "milestone-03",
+      index: "03",
+      title: "Milestone 3",
+      caption: "Due upon completion",
+    },
+    {
+      id: "milestone-final",
+      index: "04",
+      title: "Final Handover",
+      caption: "Final agreed payment",
+    },
+  ],
+  note: "The payment schedule and milestone breakdown are defined in the project proposal and agreed upon before work begins. Project execution starts only after confirmation and receipt of the initial payment.",
 } as const;
 
 export const PRICING_PRINCIPLES = {
@@ -412,9 +588,9 @@ export const PRICING_PRINCIPLES = {
         "Pricing follows the same logic for Egyptian and international clients.",
     },
   ] satisfies PricingPrinciple[],
-  shopifyClarificationLabel: "Shopify scope clarification:",
-  shopifyClarification:
-    "Payment gateway setup, shipping configuration, and cart/checkout setup are excluded from the standard Shopify scope unless separately agreed.",
+  thirdPartyNoteLabel: "Third-Party Services & Additional Costs:",
+  thirdPartyNote:
+    "Third-party subscriptions, paid tools, licenses, and external service fees are covered by the client. Integrations and advanced custom functionality are scoped separately based on project requirements.",
 } as const;
 
 export const PRICING_FAQ = {
@@ -457,19 +633,43 @@ export const PRICING_FAQ = {
       id: "payment-methods",
       question: "What payment methods and currencies do you accept?",
       answer:
-        "Accepted payment methods and invoicing currency are confirmed inside your written proposal before execution begins. Pricing follows the same transparent logic for both Egyptian and international clients, structured as a 50% initial deposit and 50% final payment before handover.",
+        "Accepted payment methods and invoicing currency are confirmed in your written proposal before execution begins. Pricing follows the same transparent structure for both Egyptian and international clients.\n\nFor shorter projects, our standard payment structure is 50% upfront and 50% before final handover.\n\nFor projects expected to take longer than one month, payments are divided into agreed project milestones. Each milestone has a defined payment amount and due date, outlined in the proposal before work begins.",
     },
     {
       id: "monthly-care-included",
       question: "What is included in Monthly Care?",
       answer:
-        "Monthly Care covers maintenance and minor updates, technical support within your plan's allocated monthly hours (1, 3, or 6 shared hours), and UptimeRobot monitoring. Major new features, new pages as separate development work, full redesigns, and hosting, domains, or third-party subscriptions are not included.",
+        "Monthly Care includes ongoing maintenance, minor updates, and technical support within your plan's allocated monthly hours: 1 hour for Essential, 3 hours for Growth, and 6 shared hours for Business.\n\nThe allocated hours can be used for maintenance tasks, minor updates, and technical support based on your plan's scope. Any work exceeding the included hours, as well as major new features, additional pages requiring separate development, full redesigns, hosting, domains, and third-party subscriptions, is not included and will be quoted separately.",
     },
     {
       id: "maintenance-after-delivery",
       question: "Can I purchase maintenance after project delivery?",
       answer:
         "Yes. Monthly Care is optional ongoing maintenance designed to keep your website or digital product healthy after launch, and you can select a plan following delivery based on your needs.",
+    },
+    {
+      id: "project-process",
+      question: "How does the project process work?",
+      answer:
+        "Every project follows a structured workflow, starting with discovery and requirements gathering, followed by proposal and planning, design and development, testing and review, and final delivery. Before work begins, we agree on the project scope, deliverables, timeline, responsibilities, and payment terms in writing.",
+    },
+    {
+      id: "project-timeline",
+      question: "How soon can my project be ready?",
+      answer:
+        "Project timelines depend on the scope, complexity, required features, and integrations. We provide an estimated timeline in your project proposal before work begins. Timely delivery also depends on receiving the required content, feedback, and approvals within the agreed schedule.",
+    },
+    {
+      id: "content-readiness",
+      question: "What if I don't have the content ready?",
+      answer:
+        "You can start by sharing your business details, project goals, and any materials you already have. We will define the content requirements during planning and agree on who is responsible for providing each item. Copywriting is available as an optional add-on, while delays in receiving required content may affect the project timeline.",
+    },
+    {
+      id: "additional-revisions",
+      question: "What happens if I need additional revisions?",
+      answer:
+        "Each project stage includes revision rounds, with each round covering one consolidated list of feedback. Requests beyond the included rounds, or changes that go beyond the originally agreed scope, may require additional fees and timeline adjustments. We will review the impact and obtain your approval before proceeding with any additional work.",
     },
   ] satisfies PricingFaqEntry[],
 } as const;

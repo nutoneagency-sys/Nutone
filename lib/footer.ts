@@ -79,7 +79,7 @@ export const FAQ_INFO: FooterInfoItem = {
   description:
     "Quick answers from NUTONE's confirmed policies. Full FAQ page is planned.",
   alertMessage:
-    "Who we serve: startups, entrepreneurs & SMEs in Egypt and worldwide. Comms: WhatsApp Business, replies within 24h on business days (no instant promise after hours), decisions in writing. Payment: 50% deposit / 50% final; 7 calendar days after written late-payment notice. Revisions: 2 free rounds per stage within scope; changes require written approval & quote. Ownership: clients own delivered code; we may showcase launched work unless agreed otherwise. Warranty: 30-day bug warranty within scope.",
+    "Who we serve: startups, entrepreneurs & SMEs in Egypt and worldwide. Comms: WhatsApp Business, replies within 24h on business days (no instant promise after hours), decisions in writing. Payment: 50% upfront / 50% before final handover (milestone-based for projects over 1 month, agreed in the proposal); 7 calendar days after written late-payment notice. Revisions: 1–4 rounds per package within scope (staging included on platform levels); changes require written approval & quote. Ownership: clients own delivered code; we may showcase launched work unless agreed otherwise. Warranty: 30-day bug warranty within scope.",
   suggestProjectAction: true,
 };
 
@@ -245,7 +245,7 @@ export const FOOTER_LEGAL_ITEMS: FooterLegalItem[] = [
       description:
         "Formal contract text is pending final review ahead of launch.",
       alertMessage:
-        "Confirmed terms: written agreement & 50% deposit before work, 50% before handover, 7 calendar days after written late-payment notice, 2 free revisions per stage, client code ownership, portfolio rights post-launch unless agreed otherwise, and a 30-day bug warranty.",
+        "Confirmed terms: written agreement & payment schedule before work (50% upfront / 50% before final handover, or agreed milestones for projects over 1 month), 7 calendar days after written late-payment notice, 1–4 revision rounds per package (plus staging on platform levels), client code ownership, portfolio rights post-launch unless agreed otherwise, and a 30-day bug warranty.",
     },
   },
   {

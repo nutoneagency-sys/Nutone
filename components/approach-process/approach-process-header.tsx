@@ -23,7 +23,8 @@ export function ApproachProcessHeader() {
 
       <p className="mt-4 max-w-[460px] text-[15px] font-medium leading-[1.58] text-ink-secondary sm:mt-5 sm:text-[17px]">
         Every project follows six clear stages. Execution begins only after
-        written agreement on scope, price, timeline, and a 50% deposit.
+        written agreement on scope, price, timeline, and the agreed initial
+        payment.
       </p>
     </header>
   );

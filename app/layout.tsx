@@ -90,8 +90,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <LandingCanvasBackdrop />
+        <Header />
         <SmoothScrollProvider>
-          <Header />
           {children}
           <Footer />
         </SmoothScrollProvider>
