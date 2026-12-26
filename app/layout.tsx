@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Sora } from "next/font/google";
+import { GoogleAnalyticsGate } from "@/components/analytics/google-analytics-gate";
 import { CustomCursor } from "@/components/layout/custom-cursor";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
 import { LandingCanvasBackdrop } from "@/components/home/landing-canvas-backdrop";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 import {
   BASE_OPEN_GRAPH,
   BASE_TWITTER,
@@ -94,6 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
         </SmoothScrollProvider>
         <CustomCursor />
+        <GoogleAnalyticsGate gaId={GA_MEASUREMENT_ID} />
       </body>
     </html>
   );

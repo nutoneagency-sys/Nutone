@@ -37,7 +37,7 @@ export function resolveOptionalText(raw: string | undefined): string | null {
 }
 
 function resolveSiteUrl(): { url: string; configured: boolean } {
-  const raw = process.env.SITE_URL?.trim();
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (!raw) return { url: PLACEHOLDER_SITE_URL, configured: false };
 
   try {

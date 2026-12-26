@@ -253,12 +253,12 @@ export const FOOTER_LEGAL_ITEMS: FooterLegalItem[] = [
     label: "Cookies Settings",
     info: {
       id: "cookies-settings",
-      badge: "No Tracking Active",
+      badge: "Consent Controls",
       title: "Cookies Settings",
       description:
-        "No analytics or non-essential cookies are currently active in this preview.",
+        "Manage optional Google Analytics 4 page-view measurement preferences.",
       alertMessage:
-        "Consent controls will be added here if analytics or third-party scripts are connected in the future.",
+        "Analytics remains disabled until you choose to allow it. Advertising storage, personalization, and form contents are never sent.",
     },
   },
 ];
