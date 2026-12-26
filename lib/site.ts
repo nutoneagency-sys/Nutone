@@ -7,7 +7,7 @@ import {
 } from "./pricing";
 import { SERVICES } from "./services";
 
-const PLACEHOLDER_SITE_URL = "https://example.com";
+const PLACEHOLDER_SITE_URL = "https://nutone.vercel.app";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function resolveOptionalHttpUrl(raw: string | undefined): string | null {
@@ -116,10 +116,7 @@ const SERVICE_TYPES_BY_ID: Record<string, string[]> = {
     "Custom Digital Platforms",
     "MVP Development",
   ],
-  "ui-ux-design": [
-    "Shopify E-commerce Development",
-    "CMS Website Development",
-  ],
+  "ui-ux-design": ["Shopify E-commerce Development", "CMS Website Development"],
   "backend-api-integration": [
     "Booking & Management Systems",
     "Admin Dashboard Development",
