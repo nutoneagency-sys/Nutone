@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import { HeroAmbientLights } from "@/components/hero/hero-ambient-lights";
 import { HeroGlassOrbs } from "@/components/hero/hero-glass-orbs";
 import { HeroWaveVideo } from "@/components/hero/hero-wave-video";
@@ -5,6 +6,12 @@ import { PricingHeroContent } from "./pricing-hero-content";
 import { PricingHeroFrequencyVisual } from "./pricing-hero-frequency-visual";
 
 export function PricingHeroSection() {
+  preload("/media/hero-wave-poster.webp", {
+    as: "image",
+    type: "image/webp",
+    fetchPriority: "high",
+  });
+
   return (
     <section
       id="pricing-hero"

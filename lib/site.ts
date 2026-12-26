@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  ADDONS,
   MONTHLY_CARE,
   PRICING_FAQ,
   PROJECT_PRICING,
@@ -222,9 +223,15 @@ export function buildHomeJsonLd() {
   };
 }
 
-export const PRICING_PAGE_TITLE = "Pricing";
+export const PRICING_LAST_MODIFIED = "2026-12-26";
+export const PRICING_PAGE_TITLE = "Website & Web App Development Pricing";
 export const PRICING_PAGE_DESCRIPTION =
-  "Transparent starting points for NUTONE websites, Shopify stores, web applications, add-ons, and Monthly Care plans. UI/UX design is included in every project delivery.";
+  "Website development pricing from $250+, Shopify stores from $1,300+, web apps from $2,500+, add-ons & Monthly Care for Egypt and global clients. UI/UX included.";
+
+function parseStartingPrice(raw: string): number | null {
+  const numeric = Number(raw.replace(/[^0-9.]/g, ""));
+  return Number.isFinite(numeric) && numeric > 0 ? numeric : null;
+}
 
 export function buildPricingJsonLd() {
   const organizationId = `${SITE_URL}/#organization`;
@@ -236,34 +243,109 @@ export function buildPricingJsonLd() {
   const faqId = `${pageUrl}#faq`;
 
   const projectOffers = PROJECT_PRICING.categories.flatMap((category) =>
-    category.items.map((item: ProjectPricingItem) => ({
-      "@type": "Offer",
-      name: item.title,
-      category: category.label,
-      description:
+    category.items.map((item: ProjectPricingItem) => {
+      const minPrice = parseStartingPrice(item.price);
+      const description =
         item.description ??
-        `Starting scope: ${item.price}. Final pricing depends on scope and complexity.`,
-      url: `${pageUrl}#project-pricing`,
-    })),
+        item.scopeSummary ??
+        `${item.title} starting from ${item.price}. Final pricing depends on scope and complexity.`;
+
+      return {
+        "@type": "Offer",
+        name: item.title,
+        category: category.label,
+        description,
+        url: `${pageUrl}#project-pricing`,
+        seller: { "@id": organizationId },
+        ...(minPrice !== null
+          ? {
+              priceSpecification: {
+                "@type": "PriceSpecification",
+                minPrice,
+                priceCurrency: "USD",
+              },
+            }
+          : {}),
+        itemOffered: {
+          "@type": "Service",
+          name: item.title,
+          description,
+          provider: { "@id": organizationId },
+          areaServed: AREA_SERVED,
+        },
+      };
+    }),
   );
 
-  const careOffers = MONTHLY_CARE.plans.map((plan) => ({
-    "@type": "Offer",
-    name: `Monthly Care — ${plan.name}`,
-    category: "Monthly Care",
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: Number(plan.price.replace(/[^0-9.]/g, "")),
-      priceCurrency: "USD",
-      unitText: "MONTH",
-    },
-    description: `${plan.hoursDisplay} (${plan.hoursLabel}). Maintenance, minor updates, technical support within allocated hours, and UptimeRobot monitoring.`,
-    url: `${pageUrl}#monthly-care`,
-  }));
+  const addonOffers = ADDONS.items.map((addon) => {
+    const minPrice = addon.isCustom ? null : parseStartingPrice(addon.price);
+    return {
+      "@type": "Offer",
+      name: addon.name,
+      category: "Add-ons",
+      description: addon.isCustom
+        ? `${addon.name} scoped as a custom quote based on project requirements.`
+        : `${addon.name} starting from ${addon.price}, priced separately per proposal.`,
+      url: `${pageUrl}#add-ons`,
+      seller: { "@id": organizationId },
+      ...(minPrice !== null
+        ? {
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice,
+              priceCurrency: "USD",
+            },
+          }
+        : {}),
+    };
+  });
+
+  const careOffers = MONTHLY_CARE.plans.map((plan) => {
+    const monthlyPrice = parseStartingPrice(plan.price);
+    return {
+      "@type": "Offer",
+      name: `Monthly Care — ${plan.name}`,
+      category: "Monthly Care",
+      seller: { "@id": organizationId },
+      ...(monthlyPrice !== null
+        ? {
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: monthlyPrice,
+              priceCurrency: "USD",
+              unitText: "MONTH",
+            },
+          }
+        : {}),
+      description: `${plan.hoursDisplay} (${plan.hoursLabel}). Ongoing maintenance, minor updates, and technical support within allocated monthly hours.`,
+      url: `${pageUrl}#monthly-care`,
+    };
+  });
 
   return {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}${BRAND_ICON_PNG_PATH}`,
+          width: 512,
+          height: 512,
+        },
+        areaServed: AREA_SERVED,
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        name: SITE_NAME,
+        url: SITE_URL,
+        inLanguage: "en",
+        publisher: { "@id": organizationId },
+      },
       {
         "@type": "WebPage",
         "@id": webpageId,
@@ -271,9 +353,16 @@ export function buildPricingJsonLd() {
         name: `${PRICING_PAGE_TITLE} | ${SITE_NAME}`,
         description: PRICING_PAGE_DESCRIPTION,
         inLanguage: "en",
+        dateModified: PRICING_LAST_MODIFIED,
         isPartOf: { "@id": websiteId },
         about: { "@id": organizationId },
         breadcrumb: { "@id": breadcrumbId },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}${OG_IMAGE_PATH}`,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+        },
         mainEntity: { "@id": catalogId },
       },
       {
@@ -297,8 +386,8 @@ export function buildPricingJsonLd() {
       {
         "@type": "OfferCatalog",
         "@id": catalogId,
-        name: "NUTONE Project Starting Points & Monthly Care",
-        itemListElement: [...projectOffers, ...careOffers],
+        name: "NUTONE Website Development Pricing, Add-ons & Monthly Care",
+        itemListElement: [...projectOffers, ...addonOffers, ...careOffers],
       },
       {
         "@type": "FAQPage",

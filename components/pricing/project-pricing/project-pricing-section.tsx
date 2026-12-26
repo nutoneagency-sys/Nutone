@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { ServicesGlassOrbs } from "@/components/services/services-glass-orbs";
 import { PROJECT_PRICING } from "@/lib/pricing";
 import { PricingSectionHeader } from "../pricing-section-header";
@@ -78,6 +80,49 @@ export function ProjectPricingSection() {
               {platformsCategory.footnote}
             </p>
           )}
+
+          <nav
+            aria-label="Related studio sections"
+            data-pricing-reveal=""
+            className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 pl-5 text-[13.5px] font-semibold text-navy"
+          >
+            <Link
+              href="/#services"
+              className="nt-focus-ring group inline-flex items-center gap-1 rounded-[var(--radius-xs)] transition-colors duration-[var(--duration-fast)] hover:text-signal-blue"
+            >
+              <span>Explore our services</span>
+              <ArrowUpRight
+                size={14}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="text-signal-blue transition-transform duration-[var(--duration-fast)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </Link>
+            <Link
+              href="/#work-showcase"
+              className="nt-focus-ring group inline-flex items-center gap-1 rounded-[var(--radius-xs)] transition-colors duration-[var(--duration-fast)] hover:text-signal-blue"
+            >
+              <span>View selected work</span>
+              <ArrowUpRight
+                size={14}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="text-signal-blue transition-transform duration-[var(--duration-fast)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </Link>
+            <Link
+              href="/#process"
+              className="nt-focus-ring group inline-flex items-center gap-1 rounded-[var(--radius-xs)] transition-colors duration-[var(--duration-fast)] hover:text-signal-blue"
+            >
+              <span>See our 6-stage process</span>
+              <ArrowUpRight
+                size={14}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="text-signal-blue transition-transform duration-[var(--duration-fast)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </Link>
+          </nav>
         </div>
       </div>
     </section>

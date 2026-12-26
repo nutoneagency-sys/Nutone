@@ -118,7 +118,7 @@ export const PRICING_HERO = {
   titleLineTwoPrefix: "Meaningful",
   titleLineTwoAccent: "Value.",
   subtitle:
-    "Clear starting points for your next digital project. Every solution is scoped around your goals, requirements, and the value it brings to your business.",
+    "Clear website development pricing and starting points for Shopify stores, web apps, and custom digital solutions — scoped around your goals and business value.",
   supportingNote: "All prices are starting from, not fixed quotes.",
   primaryCta: "Explore Starting Points",
   secondaryCta: "Start Your Project",
@@ -167,7 +167,7 @@ export const PROJECT_PRICING = {
   titlePrefix: "Choose Your",
   titleAccent: "Starting Point.",
   subtitle:
-    "Explore our core digital solutions, with pricing based on project scope and complexity.",
+    "Explore our website development packages, e-commerce stores, and custom web application levels — priced by project scope and complexity.",
   categories: [
     {
       id: "website-ecommerce",

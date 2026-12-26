@@ -62,18 +62,35 @@ Based on the provided `prompt assets/` mockups (`design system 1.png`, `design s
 ### Website Scope & Language
 - **Languages:** Bilingual — **Arabic (RTL)** and **English (LTR)**.
 - **Approved sitemap (8 pages):** `Home` → `Services` → `Work` → `Pricing` → `FAQ` → `Start New Project` → `About Us` → `Contact Us`.
-- **Working-default services (MVP only):**
-  1. Web Development (corporate, business, landing, e-commerce, portfolio, custom sites)
-  2. Web Applications (SaaS, custom apps, dashboards, management/booking systems, client portals, platforms)
-  3. UI/UX Design (wireframes, UI/UX, prototypes, design systems; standalone vs. bundled is undecided)
+- **Working-default services (MVP):**
+  1. Web Development (landing/portfolio pages, business/corporate websites, website + CMS dashboard, Shopify e-commerce)
+  2. Web Applications & Platforms (Web App / MVP, advanced platforms, enterprise portals, booking systems, admin dashboards)
+  3. UI/UX Design (**included in project delivery**, not charged as a separate service)
   4. Backend & API Integration (backend, APIs, third-party/DB integrations, auth, business logic, automation)
-- **Do not advertise future services yet:** Mobile Apps, AI Solutions, Cloud Solutions, Maintenance, Technical Support, Performance Optimization, SEO.
+  5. Optional post-launch **Monthly Care** plans (maintenance, minor updates, technical support within allocated monthly hours)
+- **Do not advertise future services yet:** Mobile Apps, AI Solutions, Cloud Solutions, standalone SEO services (basic/on-page SEO basics are included inside landing/business website tiers only).
+
+### Finalized Pricing & Business Structure (Source of Truth: `lib/pricing.ts`)
+- **All prices are USD `Starting From`, not fixed quotes.** Final price is confirmed in writing based on scope and complexity; **same pricing logic for Egyptian and international clients**.
+- **Website & E-Commerce:**
+  - `Landing Pages` — **`$250+`** (`1 page — up to 7 sections`, portfolio websites in same tier, contact/enquiry form, basic SEO title/meta + sitemap, basic analytics, **`1 revision round`**, timeline **`3–5 days`** if materials are ready)
+  - `Business / Corporate Websites` — **`$600+`** (`Up to 4 pages`, contact forms, on-page SEO basics for all pages, analytics + form event tracking, **`2 revision rounds`**, timeline **`7–14 days`**)
+  - `Website + CMS Dashboard` — **`$1,200+`** (`Up to 8 pages`, all business site features per scope, CMS dashboard, content & media management, Blog/News when needed, user auth & admin access, **`3 revision rounds`**, timeline **`7–14 days`**)
+  - `Shopify E-commerce` — **`$1,300+`** (custom storefront, product & collection pages, store structure & navigation, **payment gateway integration, shipping configuration, cart & checkout setup included**, **`3 revision rounds`**, timeline **`7–14 days`**)
+- **Web Applications & Platforms** *(scoped by system complexity, not page count; booking systems & admin dashboards fit within these levels; all 3 include **`4 revision rounds + staging`** and **`30-day bug warranty`**)*:
+  - `Level 01 — Web App / MVP` — **`$2,500+`** (timeline **`2–4 weeks`**)
+  - `Level 02 — Advanced Platform` — **`$4,200+`** (timeline **`4–8 weeks`**)
+  - `Level 03 — Enterprise / Portal` — **`$7,000+`** (timeline **confirmed in proposal**)
+- **Universal inclusions (`What's Included`):** Custom UI/UX design (bundled, not billed separately), responsive implementation, core functionality within agreed scope, testing & quality review, structured revisions, final handover.
+- **Add-ons (priced separately):** Additional Language **`$150+`**, Copywriting / Page **`$50+`**, Additional Revision Round **`$50+`**, Additional Page **`$75+`**, Advanced Analytics / Tracking **`$100+`**, Third-party Integrations **`Custom Quote`**.
+- **Monthly Care (optional post-launch):** `Essential` **`$70/mo`** (`1 hr`), `Growth` **`$129/mo`** (`3 hrs`, featured), `Business` **`$249/mo`** (`6 shared hrs`). Allocated hours cover maintenance, minor updates, and technical support per plan scope. Excluded (quoted separately): work exceeding allocated hours, major new features, additional pages as separate development work, full redesigns, hosting, domains, and third-party subscriptions.
+- **Third-Party Services & Additional Costs:** Subscriptions, paid tools, licenses, and external service fees are covered by the client; advanced integrations and custom functionality are scoped separately.
 
 ### Placeholders — Do Not Invent
 The following are **not confirmed yet**. Use explicit placeholders or environment variables; never fabricate values or present them as live facts:
 - Domain & live URL (`nutone.io`, `.tech`, `.media`, `.ae`, `.cloud` are unpurchased candidates)
 - WhatsApp Business number, email, social handles/URLs, and analytics IDs
-- Pricing tables, minimum project price, payment schedule, warranty, free support window, maintenance fees, SLA repair times, cancellation/refund rules, and contract terms (keep `/pricing` focused on request-a-quote / pricing-model copy until finalized)
+- Accepted payment methods and invoicing currency (confirmed per written proposal), fixed milestone percentages/schedules for multi-month projects (defined per proposal), SLA repair times, cancellation/refund rules, formal contract terms, and any post-handover bug warranty beyond the 3 platform levels
 - Legal registration, physical address, partners, capital, team size, revenue targets, or real client/portfolio claims
 
 ### Confirmed Company Policies & Operations
@@ -81,9 +98,12 @@ The following are **not confirmed yet**. Use explicit placeholders or environmen
 - **Internal tools:** Notion (company/project management), GitHub (source code), Google Drive (files), WhatsApp Business (client comms).
 - **Marketing (Phase 1):** Organic Marketing + Direct Outreach only — no paid ads. Primary channels: Facebook & Instagram; optional: TikTok. This website is the central destination. Phase 1 goals: brand awareness, credible portfolio, first clients, and testing the full workflow.
 - **Client communication:** WhatsApp Business is the official channel. Target reply within **24 hours on business days** — never promise instant or 24/7 support. Document key decisions and approvals in writing.
-- **Revisions:** **2 free revision rounds per project stage** within approved scope. Scope changes require separate evaluation, cost/timeline impact, and written agreement before execution.
+- **Payment terms:** Shorter/standard projects (up to 1 month): **`50%` upfront before execution + `50%` after completion before final handover**. Projects extending beyond one month: **milestone-based payments** with amounts and due dates defined in the proposal (no fixed percentages). Execution begins only after scope, price, timeline, responsibilities, and payment terms are confirmed in writing and the initial payment is received.
+- **Revisions & scope changes:** Revision rounds follow each tier (`1` for Landing, `2` for Business, `3` for Website + CMS and Shopify, `4 + staging` for all 3 Platform levels); each round covers **one consolidated list of feedback**. Extra rounds (`$50+` add-on) or out-of-scope changes require impact evaluation, cost/timeline adjustment, and written approval before execution.
+- **Content readiness:** Clients may start with goals and existing materials; copywriting is an optional add-on (`$50+/page`). Delays in required content, feedback, or approvals may affect project timelines.
+- **Bug warranty:** **`30-day bug warranty`** after delivery on Web Applications & Platforms (`Level 01`–`Level 03`).
 - **Project lifecycle (6 stages):** Client Contact & Discovery → Requirements & Proposal → Onboarding & Planning → Design & Development → Testing & Review → Delivery & Handover.
-- **Decision rule:** Distinguish *fixed company policies* (apply broadly), *project-specific decisions* (stack, DB, timeline), and *operational decisions* (internal task setup/tools). Do not hardcode single-project choices as company-wide policy.
+- **Decision rule:** Distinguish *fixed company policies* (apply broadly), *project-specific decisions* (stack, DB, timeline, payment methods/currency), and *operational decisions* (internal task setup/tools). Do not hardcode single-project choices as company-wide policy.
 
 ## General Development Guidelines
 

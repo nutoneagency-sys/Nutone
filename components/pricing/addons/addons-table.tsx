@@ -22,6 +22,9 @@ export function AddonsTable({
     <div data-pricing-reveal="" className="w-full">
       <div className="w-full overflow-x-auto nt-scrollbar">
         <table className="w-full border-collapse text-left">
+          <caption className="sr-only">
+            Optional project add-ons and starting prices in USD
+          </caption>
           <thead>
             <tr className="border-b border-navy/18">
               <th
