@@ -40,12 +40,12 @@ export function FooterLinkColumn({
         className,
       )}
     >
-      <h3
+      <h2
         id={`footer-col-${column.id}`}
         className="font-display text-[17.5px] font-semibold leading-[1.3] tracking-[-0.015em] text-navy"
       >
         {column.heading}
-      </h3>
+      </h2>
 
       <ul className={cn("mt-4 flex flex-col items-start gap-3 sm:mt-5 sm:gap-3.5", listClassName)}>
         {column.items.map((item) => (

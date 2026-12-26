@@ -1,8 +1,8 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { Button, PlayButton } from "@/components/ui";
+import { SectionLink } from "@/components/ui/section-link";
 
 export interface HeroContentProps {
   onWatchIntro: () => void;
@@ -24,8 +24,9 @@ export function HeroContent({ onWatchIntro }: HeroContentProps) {
       </p>
 
       <div className="mt-7 flex flex-wrap items-center justify-center gap-5 sm:mt-8 sm:gap-7">
-        <Link
-          href="/start-project"
+        <SectionLink
+          href="/#final-cta"
+          scrollTarget="final-cta"
           className="nt-focus-ring nt-btn-secondary-surface group inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-[var(--radius-pill)] border border-transparent px-7 text-[14.5px] font-medium text-white select-none sm:h-[52px] sm:px-8 sm:text-[15px]"
         >
           <span>Start a Project</span>
@@ -35,7 +36,7 @@ export function HeroContent({ onWatchIntro }: HeroContentProps) {
             aria-hidden="true"
             className="shrink-0 transition-transform duration-[var(--duration-base)] ease-[var(--ease-frequency)] group-hover:translate-x-0.5"
           />
-        </Link>
+        </SectionLink>
 
         <div className="group inline-flex items-center gap-2.5">
           <PlayButton

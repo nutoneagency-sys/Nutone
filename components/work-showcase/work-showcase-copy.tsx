@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { SectionLink } from "@/components/ui/section-link";
 import { WorkShowcaseNavButtons } from "./work-showcase-nav-buttons";
 
 export interface WorkShowcaseCopyProps {
@@ -67,8 +67,9 @@ export function WorkShowcaseCopy({
           />
         </div>
 
-        <Link
-          href="/work"
+        <SectionLink
+          href="/#final-cta"
+          scrollTarget="final-cta"
           className="nt-focus-ring nt-btn-secondary-surface group inline-flex h-11 items-center justify-center gap-2.5 whitespace-nowrap rounded-[var(--radius-pill)] border border-transparent px-6 text-[14.5px] font-medium text-white select-none sm:h-12 sm:px-7 sm:text-[15px]"
         >
           <span>Explore All Work</span>
@@ -78,7 +79,7 @@ export function WorkShowcaseCopy({
             aria-hidden="true"
             className="shrink-0 transition-transform duration-[var(--duration-base)] ease-[var(--ease-frequency)] group-hover:translate-x-0.5"
           />
-        </Link>
+        </SectionLink>
       </div>
     </div>
   );

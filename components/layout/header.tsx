@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type MouseEvent } from "react";
 import { FinalCtaProjectModal } from "@/components/final-cta/final-cta-project-modal";
@@ -11,6 +12,7 @@ import {
   resolveActiveNavId,
   type NavDropOrigin,
   type SiteNavItem,
+  type SiteNavLink,
 } from "@/lib/navigation";
 import { scrollToElement, scrollToTop } from "@/lib/scroll";
 import { FooterInfoModal } from "./footer/footer-info-modal";
@@ -42,9 +44,14 @@ export function Header({ className }: HeaderProps) {
     setMenuOpen(true);
   };
 
-  const handleNavigate = (item: SiteNavItem) => {
-    setMenuOpen(false);
-    const target = item.scrollTarget;
+  const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === "/") {
+      event.preventDefault();
+      scrollToTop();
+    }
+  };
+
+  const scrollTargetAfterClose = (target?: "top" | string) => {
     if (pathname !== "/" || !target) return;
 
     requestAnimationFrame(() => {
@@ -56,12 +63,22 @@ export function Header({ className }: HeaderProps) {
     });
   };
 
+  const handleNavigate = (item: SiteNavItem | SiteNavLink) => {
+    setMenuOpen(false);
+    if (item.kind === "info") {
+      setActiveInfo(item.info);
+      return;
+    }
+    scrollTargetAfterClose(item.scrollTarget);
+  };
+
   const handleInfoSelect = (info: FooterInfoItem) => {
     setMenuOpen(false);
     setActiveInfo(info);
   };
 
-  const handleStartProjectFromInfo = () => {
+  const handleStartProject = () => {
+    setMenuOpen(false);
     setActiveInfo(null);
     setProjectModalOpen(true);
   };
@@ -70,20 +87,20 @@ export function Header({ className }: HeaderProps) {
     <>
       <header
         className={cn(
-          " absolute inset-x-0 top-0 z-30 mx-auto flex w-full max-w-[1600px] items-center justify-between px-5 pt-5 sm:px-9 sm:pt-7 lg:px-14 lg:pt-8",
+          "absolute inset-x-0 top-0 z-30 mx-auto flex w-full max-w-[1600px] items-center justify-between px-5 pt-5 sm:px-9 sm:pt-7 lg:px-14 lg:pt-8",
           className,
         )}
       >
-        <button
-          type="button"
-          onClick={scrollToTop}
+        <Link
+          href="/"
+          onClick={handleLogoClick}
           aria-label="NUTONE home"
-          className="nt-focus-ring inline-flex items-center rounded-[var(--radius-sm)] text-left cursor-pointer"
+          className="nt-focus-ring inline-flex items-center rounded-[var(--radius-sm)] text-left"
         >
           <span className="inline-flex origin-left scale-[0.72] sm:scale-[0.78] lg:scale-[0.76]">
             <NutoneLogo size="md" preload fetchPriority="high" />
           </span>
-        </button>
+        </Link>
 
         <Button
           variant="ghost"
@@ -106,12 +123,13 @@ export function Header({ className }: HeaderProps) {
         onClose={() => setMenuOpen(false)}
         onNavigate={handleNavigate}
         onInfoSelect={handleInfoSelect}
+        onStartProject={handleStartProject}
       />
 
       <FooterInfoModal
         item={activeInfo}
         onClose={() => setActiveInfo(null)}
-        onStartProject={handleStartProjectFromInfo}
+        onStartProject={handleStartProject}
       />
 
       <FinalCtaProjectModal

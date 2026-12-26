@@ -1,4 +1,9 @@
 import { SERVICES } from "./services";
+import {
+  resolveOptionalEmail,
+  resolveOptionalHttpUrl,
+  resolveOptionalText,
+} from "./site";
 
 export type FooterSocialId = "linkedin" | "x" | "github" | "youtube" | "email";
 
@@ -51,34 +56,6 @@ export interface FooterLegalItem {
   info: FooterInfoItem;
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function resolveOptionalHttpUrl(raw: string | undefined): string | null {
-  const value = raw?.trim();
-  if (!value) return null;
-
-  try {
-    const parsed = new URL(value);
-    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-      return null;
-    }
-    return parsed.toString();
-  } catch {
-    return null;
-  }
-}
-
-function resolveOptionalEmail(raw: string | undefined): string | null {
-  const value = raw?.trim();
-  if (!value || !EMAIL_PATTERN.test(value)) return null;
-  return value;
-}
-
-function resolveOptionalText(raw: string | undefined): string | null {
-  const value = raw?.trim();
-  return value ? value : null;
-}
-
 export const FOOTER_COPYRIGHT_YEAR = 2026;
 export const FOOTER_TAGLINE = "THE NEW TONE IN TECHNOLOGY.";
 export const FOOTER_DESCRIPTION_LINES = [
@@ -95,18 +72,7 @@ export const FOOTER_CONTACT = {
 
 const SERVICE_FOOTER_LABELS: Record<string, string> = {};
 
-const PRICING_INFO: FooterInfoItem = {
-  id: "pricing",
-  badge: "Pricing Page Coming Soon",
-  title: "Custom Project Pricing",
-  description:
-    "A dedicated pricing page is on the way. Every project is scoped clearly before work begins.",
-  alertMessage:
-    "Pricing depends on project scope, features, and complexity. The same transparent scoping applies in Egypt and worldwide, with written agreement before execution. Share your idea to request a quote.",
-  suggestProjectAction: true,
-};
-
-const FAQ_INFO: FooterInfoItem = {
+export const FAQ_INFO: FooterInfoItem = {
   id: "faqs",
   badge: "Key Policies",
   title: "Frequently Asked Questions",
@@ -203,10 +169,10 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
         scrollTarget: "work-showcase",
       },
       {
-        kind: "info",
+        kind: "link",
         id: "pricing",
         label: "Pricing",
-        info: PRICING_INFO,
+        href: "/pricing",
       },
     ],
   },

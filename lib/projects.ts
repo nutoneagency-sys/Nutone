@@ -40,7 +40,7 @@ export const PROJECTS: ProjectItem[] = [
     description: "Your vision could be the next project we bring to life.",
     category: "web-development",
     categoryLabel: "YOUR TURN",
-    imageSrc: "/projects/next-project.png",
+    imageSrc: "/projects/next-project.webp",
     imageAlt:
       "Translucent blue frequency wave framing a frosted glass plus tile",
     summary:
@@ -58,7 +58,7 @@ export const PROJECTS: ProjectItem[] = [
     description: "Your vision could be the next project we bring to life.",
     category: "web-development",
     categoryLabel: "YOUR TURN",
-    imageSrc: "/projects/next-project.png",
+    imageSrc: "/projects/next-project.webp",
     imageAlt:
       "Translucent blue frequency wave framing a frosted glass plus tile",
     summary:
@@ -76,7 +76,7 @@ export const PROJECTS: ProjectItem[] = [
     description: "Your vision could be the next project we bring to life.",
     category: "web-development",
     categoryLabel: "YOUR TURN",
-    imageSrc: "/projects/next-project.png",
+    imageSrc: "/projects/next-project.webp",
     imageAlt:
       "Translucent blue frequency wave framing a frosted glass plus tile",
     summary:

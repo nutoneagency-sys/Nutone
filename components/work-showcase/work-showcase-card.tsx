@@ -2,7 +2,6 @@
 
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   memo,
   useEffect,
@@ -10,6 +9,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { Badge, Card, StatusDot } from "@/components/ui";
+import { SectionLink } from "@/components/ui/section-link";
 import { cn } from "@/lib/cn";
 import { gsap } from "@/lib/gsap";
 import type { ProjectItem } from "@/lib/projects";
@@ -207,13 +207,13 @@ export const WorkShowcaseCard = memo(function WorkShowcaseCard({
                 src={project.imageSrc}
                 alt={project.imageAlt}
                 fill
-                loading="eager"
+                loading="lazy"
                 draggable={false}
-                quality={95}
+                quality={85}
                 sizes={
                   variant === "grid"
-                    ? "(max-width: 639px) 125vw, (max-width: 1023px) 65vw, 600px"
-                    : "(max-width: 639px) 140vw, (max-width: 1023px) 95vw, 760px"
+                    ? "(max-width: 639px) 94vw, (max-width: 1023px) 48vw, 580px"
+                    : "(max-width: 639px) 92vw, (max-width: 1023px) 78vw, 580px"
                 }
                 className={cn(
                   "object-cover object-[50%_24%] transition-transform duration-500 ease-[var(--ease-frequency)]",
@@ -325,15 +325,20 @@ export const WorkShowcaseCard = memo(function WorkShowcaseCard({
             />
           )}
 
-          {/* Single full-card link to project detail page (preserves carousel drag via data-card-hit-area) */}
+          {/* Single full-card link to start-project CTA (preserves carousel drag via data-card-hit-area) */}
           {isInteractiveView && (
-            <Link
-              href={`/work/${project.id}`}
+            <SectionLink
+              href="/#final-cta"
+              scrollTarget="final-cta"
               data-card-hit-area=""
               draggable={false}
-              aria-label={`View ${project.title}`}
+              aria-label={`Start your project with NUTONE — ${project.title}`}
               className="nt-focus-ring absolute inset-0 z-30 cursor-pointer rounded-[inherit]"
-            />
+            >
+              <span className="sr-only">
+                Start your project with NUTONE
+              </span>
+            </SectionLink>
           )}
         </Card>
       </div>

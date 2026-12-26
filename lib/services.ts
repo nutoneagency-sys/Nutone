@@ -17,7 +17,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Landing pages, portfolio websites, and business & corporate sites crafted with custom UI/UX.",
     icon: "code",
-    href: "/services#websites",
+    href: "/#final-cta",
   },
   {
     id: "web-applications",
@@ -26,7 +26,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Custom web applications, MVPs, and digital platforms built to scale around your goals.",
     icon: "apps",
-    href: "/services#web-apps",
+    href: "/#final-cta",
   },
   {
     id: "ui-ux-design",
@@ -35,7 +35,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Manageable CMS websites and Shopify e-commerce storefronts built for clarity and growth.",
     icon: "design",
-    href: "/services#cms-shopify",
+    href: "/#final-cta",
   },
   {
     id: "backend-api-integration",
@@ -44,6 +44,6 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Booking & management systems and admin dashboards scoped by complexity and requirements.",
     icon: "backend",
-    href: "/services#booking-systems",
+    href: "/#final-cta",
   },
 ];

@@ -16,6 +16,7 @@ import {
   SITE_SECONDARY_NAV_ITEMS,
   type NavDropOrigin,
   type SiteNavItem,
+  type SiteNavLink,
 } from "@/lib/navigation";
 import { prefersReducedMotion } from "@/lib/scroll";
 import { NavDropRipple, type NavDropRippleHandle } from "./nav-drop-ripple";
@@ -32,8 +33,9 @@ export interface NavOverlayProps {
   activeNavId: string | null;
   pathname: string | null;
   onClose: () => void;
-  onNavigate: (item: SiteNavItem) => void;
+  onNavigate: (item: SiteNavItem | SiteNavLink) => void;
   onInfoSelect: (info: FooterInfoItem) => void;
+  onStartProject: () => void;
 }
 
 const OPEN_DURATION_S = 1.05;
@@ -90,6 +92,7 @@ export function NavOverlay({
   onClose,
   onNavigate,
   onInfoSelect,
+  onStartProject,
 }: NavOverlayProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -325,27 +328,27 @@ export function NavOverlay({
   if (!open || typeof document === "undefined") return null;
 
   const handleSelect = (
-    event: MouseEvent<HTMLAnchorElement>,
-    item: SiteNavItem,
+    event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
+    item: SiteNavItem | SiteNavLink,
   ) => {
     activeTweenRef.current?.kill();
     activeTweenRef.current = null;
     rippleRef.current?.hide();
     shouldRestoreFocusRef.current = false;
     setHoveredId(null);
-    if (pathname === "/" && item.scrollTarget) {
+    if (item.kind === "link" && pathname === "/" && item.scrollTarget) {
       event.preventDefault();
     }
     onNavigate(item);
   };
 
-  const handleSecondaryLinkClick = () => {
+  const handleStartProjectClick = () => {
     activeTweenRef.current?.kill();
     activeTweenRef.current = null;
     rippleRef.current?.hide();
     shouldRestoreFocusRef.current = false;
     setHoveredId(null);
-    onClose();
+    onStartProject();
   };
 
   const handleInfoSelect = (info: FooterInfoItem) => {
@@ -392,7 +395,8 @@ export function NavOverlay({
           <NavOverlayFooter
             secondaryItems={SITE_SECONDARY_NAV_ITEMS}
             onInfoSelect={handleInfoSelect}
-            onLinkClick={handleSecondaryLinkClick}
+            onSecondarySelect={handleSelect}
+            onStartProject={handleStartProjectClick}
           />
         </div>
       </div>

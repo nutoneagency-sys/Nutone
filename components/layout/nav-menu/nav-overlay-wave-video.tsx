@@ -64,11 +64,11 @@ export function NavOverlayWaveVideo() {
           muted
           playsInline
           preload="auto"
-          poster="/media/why-us-wave-poster.jpg"
+          poster="/media/why-us-wave-poster.webp"
           className="h-full w-full object-cover object-center brightness-[1.015] contrast-[1.03] saturate-[1.12]"
         >
-          <source src="/media/why-us-wave.mp4" type="video/mp4" />
           <source src="/media/why-us-wave.webm" type="video/webm" />
+          <source src="/media/why-us-wave.mp4" type="video/mp4" />
         </video>
       </div>
     </div>

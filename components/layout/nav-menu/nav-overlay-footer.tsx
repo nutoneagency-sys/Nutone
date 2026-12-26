@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import { SocialIcon } from "@/components/icons";
 import { IconButton } from "@/components/ui";
 import { FOOTER_SOCIAL_ITEMS, type FooterInfoItem } from "@/lib/footer";
@@ -7,7 +8,11 @@ import { NavOverlaySecondary } from "./nav-overlay-secondary";
 export interface NavOverlayFooterProps {
   secondaryItems: SiteNavLink[];
   onInfoSelect: (info: FooterInfoItem) => void;
-  onLinkClick: () => void;
+  onSecondarySelect: (
+    event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
+    item: SiteNavLink,
+  ) => void;
+  onStartProject: () => void;
 }
 
 const SOCIAL_LINK_CLASSES =
@@ -16,7 +21,8 @@ const SOCIAL_LINK_CLASSES =
 export function NavOverlayFooter({
   secondaryItems,
   onInfoSelect,
-  onLinkClick,
+  onSecondarySelect,
+  onStartProject,
 }: NavOverlayFooterProps) {
   return (
     <div className="flex w-full flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
@@ -70,7 +76,8 @@ export function NavOverlayFooter({
 
       <NavOverlaySecondary
         items={secondaryItems}
-        onLinkClick={onLinkClick}
+        onItemSelect={onSecondarySelect}
+        onStartProject={onStartProject}
         className="order-1 w-full border-t border-signal-blue/20 pt-5 lg:order-2 lg:w-auto lg:border-t-0 lg:pt-0"
       />
     </div>

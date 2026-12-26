@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Sora } from "next/font/google";
 import { CustomCursor } from "@/components/layout/custom-cursor";
 import { Footer } from "@/components/layout/footer";
@@ -6,7 +6,9 @@ import { Header } from "@/components/layout/header";
 import { SmoothScrollProvider } from "@/components/layout/smooth-scroll-provider";
 import { LandingCanvasBackdrop } from "@/components/home/landing-canvas-backdrop";
 import {
-  OG_IMAGE_PATH,
+  BASE_OPEN_GRAPH,
+  BASE_TWITTER,
+  IS_NON_PROD_DEPLOY,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -28,6 +30,13 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#F2F5FC",
+  colorScheme: "light",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -35,29 +44,34 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: "/",
+  applicationName: SITE_NAME,
+  category: "technology",
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
   },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "/",
-    siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: OG_IMAGE_PATH,
-        alt: "NUTONE — Hybrid Digital Agency & Creative Studio frequency wave",
+  robots: IS_NON_PROD_DEPLOY
+    ? {
+        index: false,
+        follow: false,
+        nocache: true,
+      }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-video-preview": -1,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
       },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [OG_IMAGE_PATH],
-  },
+  openGraph: BASE_OPEN_GRAPH,
+  twitter: BASE_TWITTER,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -67,6 +81,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sora.variable} ${plusJakartaSans.variable} min-h-full antialiased`}
     >
       <body className="relative min-h-full flex flex-col font-sans text-ink bg-canvas">
+        <a
+          href="#main-content"
+          className="nt-focus-ring sr-only fixed left-4 top-4 z-[100] rounded-[var(--radius-pill)] bg-navy px-5 py-2.5 text-[14px] font-medium text-white shadow-[var(--shadow-modal)] focus:not-sr-only"
+        >
+          Skip to main content
+        </a>
         <LandingCanvasBackdrop />
         <SmoothScrollProvider>
           <Header />

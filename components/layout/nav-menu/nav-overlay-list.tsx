@@ -8,7 +8,10 @@ export interface NavOverlayListProps {
   highlightedId: string | null;
   onHighlight: (id: string) => void;
   onResetHighlight: () => void;
-  onSelect: (event: MouseEvent<HTMLAnchorElement>, item: SiteNavItem) => void;
+  onSelect: (
+    event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
+    item: SiteNavItem,
+  ) => void;
 }
 
 export function NavOverlayList({

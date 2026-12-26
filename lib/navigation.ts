@@ -1,24 +1,45 @@
+import { FAQ_INFO, type FooterInfoItem } from "./footer";
+
 export interface NavDropOrigin {
   x: number;
   y: number;
 }
 
-export interface SiteNavLink {
-  id: string;
-  label: string;
-  href: string;
-}
+export type SiteNavLink =
+  | {
+      kind: "link";
+      id: string;
+      label: string;
+      href: string;
+      scrollTarget?: "top" | string;
+    }
+  | {
+      kind: "info";
+      id: string;
+      label: string;
+      info: FooterInfoItem;
+    };
 
-export interface SiteNavItem {
-  id: string;
-  index: string;
-  label: string;
-  href: string;
-  scrollTarget?: "top" | string;
-}
+export type SiteNavItem =
+  | {
+      kind: "link";
+      id: string;
+      index: string;
+      label: string;
+      href: string;
+      scrollTarget?: "top" | string;
+    }
+  | {
+      kind: "info";
+      id: string;
+      index: string;
+      label: string;
+      info: FooterInfoItem;
+    };
 
 export const SITE_NAV_ITEMS: SiteNavItem[] = [
   {
+    kind: "link",
     id: "home",
     index: "01",
     label: "Home",
@@ -26,6 +47,7 @@ export const SITE_NAV_ITEMS: SiteNavItem[] = [
     scrollTarget: "top",
   },
   {
+    kind: "link",
     id: "about",
     index: "02",
     label: "About Us",
@@ -33,6 +55,7 @@ export const SITE_NAV_ITEMS: SiteNavItem[] = [
     scrollTarget: "about",
   },
   {
+    kind: "link",
     id: "services",
     index: "03",
     label: "Services",
@@ -40,6 +63,7 @@ export const SITE_NAV_ITEMS: SiteNavItem[] = [
     scrollTarget: "services",
   },
   {
+    kind: "link",
     id: "work",
     index: "04",
     label: "Work",
@@ -47,6 +71,7 @@ export const SITE_NAV_ITEMS: SiteNavItem[] = [
     scrollTarget: "work-showcase",
   },
   {
+    kind: "link",
     id: "pricing",
     index: "05",
     label: "Pricing",
@@ -56,14 +81,17 @@ export const SITE_NAV_ITEMS: SiteNavItem[] = [
 
 export const SITE_SECONDARY_NAV_ITEMS: SiteNavLink[] = [
   {
+    kind: "info",
     id: "faq",
     label: "FAQ",
-    href: "/faq",
+    info: FAQ_INFO,
   },
   {
+    kind: "link",
     id: "contact",
     label: "Contact Us",
-    href: "/contact",
+    href: "/#final-cta",
+    scrollTarget: "final-cta",
   },
 ];
 
@@ -73,6 +101,7 @@ export const SITE_SECONDARY_NAV_ITEMS: SiteNavLink[] = [
  * stay active through intermediate sections until the next nav target enters.
  */
 export function resolveActiveNavId(pathname: string | null): string | null {
+  if (pathname === "/pricing") return "pricing";
   if (pathname !== "/") return null;
   if (typeof window === "undefined" || typeof document === "undefined") {
     return "home";
@@ -82,7 +111,9 @@ export function resolveActiveNavId(pathname: string | null): string | null {
   let activeId = "home";
 
   for (const item of SITE_NAV_ITEMS) {
-    if (!item.scrollTarget || item.scrollTarget === "top") continue;
+    if (item.kind !== "link" || !item.scrollTarget || item.scrollTarget === "top") {
+      continue;
+    }
     const section = document.getElementById(item.scrollTarget);
     if (!section) continue;
     if (section.getBoundingClientRect().top <= threshold) {

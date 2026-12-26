@@ -88,11 +88,11 @@ export function HeroWaveVideo() {
           muted
           playsInline
           preload="metadata"
-          poster="/media/hero-wave-poster.jpg"
+          poster="/media/hero-wave-poster.webp"
           className="h-full w-full object-cover object-bottom brightness-[1.015] contrast-[1.03] saturate-[1.12]"
         >
-          <source src="/media/hero-wave.mp4" type="video/mp4" />
           <source src="/media/hero-wave.webm" type="video/webm" />
+          <source src="/media/hero-wave.mp4" type="video/mp4" />
         </video>
       </div>
     </div>

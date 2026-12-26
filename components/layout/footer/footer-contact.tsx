@@ -18,9 +18,9 @@ export function FooterContact({ onStartProject, className }: FooterContactProps)
         className,
       )}
     >
-      <h3 className="font-display text-[17.5px] font-semibold leading-[1.3] tracking-[-0.015em] text-navy">
+      <h2 className="font-display text-[17.5px] font-semibold leading-[1.3] tracking-[-0.015em] text-navy">
         Contact Us
-      </h3>
+      </h2>
 
       <p className="mt-4 max-w-[220px] text-[14.5px] leading-[1.55] text-ink-secondary">
         Official channel: WhatsApp Business.

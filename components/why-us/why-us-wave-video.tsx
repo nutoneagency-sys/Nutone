@@ -25,6 +25,9 @@ export function WhyUsWaveVideo() {
         video.pause();
         return;
       }
+      if (video.preload === "none") {
+        video.preload = "auto";
+      }
       video.muted = true;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
@@ -43,7 +46,7 @@ export function WhyUsWaveVideo() {
               isInView = entry.isIntersecting;
               syncPlayback();
             },
-            { threshold: 0.01 },
+            { rootMargin: "320px 0px", threshold: 0.01 },
           )
         : null;
     observer?.observe(wrapper);
@@ -86,16 +89,15 @@ export function WhyUsWaveVideo() {
       >
         <video
           ref={videoRef}
-          autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
-          poster="/media/why-us-wave-poster.jpg"
+          preload="none"
+          poster="/media/why-us-wave-poster.webp"
           className="h-full w-full object-cover object-center brightness-[1.015] contrast-[1.03] saturate-[1.12]"
         >
-          <source src="/media/why-us-wave.mp4" type="video/mp4" />
           <source src="/media/why-us-wave.webm" type="video/webm" />
+          <source src="/media/why-us-wave.mp4" type="video/mp4" />
         </video>
       </div>
     </div>

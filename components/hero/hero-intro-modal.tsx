@@ -27,15 +27,15 @@ export function HeroIntroModal({ open, onClose }: HeroIntroModalProps) {
               muted
               playsInline
               preload="auto"
-              poster="/media/hero-wave-poster.jpg"
+              poster="/media/hero-wave-poster.webp"
               onLoadedData={(e) => {
                 e.currentTarget.muted = true;
                 e.currentTarget.play().catch(() => {});
               }}
               className="h-full w-full object-cover"
             >
-              <source src="/media/hero-wave.mp4" type="video/mp4" />
               <source src="/media/hero-wave.webm" type="video/webm" />
+              <source src="/media/hero-wave.mp4" type="video/mp4" />
             </video>
           </div>
           <Alert variant="info">

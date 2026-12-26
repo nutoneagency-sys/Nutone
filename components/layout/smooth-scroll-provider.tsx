@@ -56,6 +56,17 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     });
     syncSmoothScrollLock();
 
+    const hashId = window.location.hash.replace(/^#/, "");
+    let hashRafId: number | null = null;
+    if (hashId) {
+      hashRafId = window.requestAnimationFrame(() => {
+        const target = document.getElementById(hashId);
+        if (target) {
+          smoother.scrollTo(target, false, "top top");
+        }
+      });
+    }
+
     const handleMotionChange = () => {
       smoother.smooth(getSmoothDuration());
     };
@@ -63,6 +74,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     reducedMotionQuery.addEventListener("change", handleMotionChange);
 
     return () => {
+      if (hashRafId !== null) window.cancelAnimationFrame(hashRafId);
       reducedMotionQuery.removeEventListener("change", handleMotionChange);
       smoother.kill();
     };

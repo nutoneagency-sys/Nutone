@@ -1,12 +1,21 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { IS_NON_PROD_DEPLOY, SITE_URL } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
+  if (IS_NON_PROD_DEPLOY) {
+    return {
+      rules: {
+        userAgent: "*",
+        disallow: "/",
+      },
+    };
+  }
+
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: "/design-system",
+      disallow: ["/design-system"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

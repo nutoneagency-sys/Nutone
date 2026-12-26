@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { ServiceIcon } from "@/components/icons";
 import { Card, GlassPanel } from "@/components/ui";
+import { SectionLink } from "@/components/ui/section-link";
 import type { ServiceItem } from "@/lib/services";
 import { ServicesCardWave } from "./services-card-wave";
 
@@ -42,9 +42,10 @@ export function ServicesCard({ service }: ServicesCardProps) {
         </p>
 
         <div className="mt-7 pt-1">
-          <Link
+          <SectionLink
             href={service.href}
-            aria-label={`Learn more about ${service.title}`}
+            scrollTarget="final-cta"
+            aria-label={`Discuss ${service.title} with NUTONE`}
             className="nt-focus-ring group inline-flex items-center gap-3.5 rounded-[var(--radius-pill)] py-1 text-[14.5px] font-semibold text-signal-blue transition-[color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-frequency)] hover:text-signal-blue-700"
           >
             <span>Learn More</span>
@@ -56,7 +57,7 @@ export function ServicesCard({ service }: ServicesCardProps) {
                 className="transition-transform duration-[var(--duration-base)] ease-[var(--ease-frequency)] group-hover:translate-x-0.5"
               />
             </span>
-          </Link>
+          </SectionLink>
         </div>
       </div>
     </Card>
