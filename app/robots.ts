@@ -17,6 +17,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/design-system"],
     },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    ...(SITE_URL ? { sitemap: `${SITE_URL}/sitemap.xml` } : {}),
   };
 }

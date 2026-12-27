@@ -2,15 +2,33 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { GlassPanel } from "@/components/ui";
+import {
+  IS_NON_PROD_DEPLOY,
+  SITE_NAME,
+  buildSocialMetadata,
+} from "@/lib/site";
+
+const NOT_FOUND_TITLE = "Page Not Found";
+const NOT_FOUND_DESCRIPTION =
+  "The page you requested could not be found. Return to the NUTONE homepage to explore our services, process, and portfolio.";
 
 export const metadata: Metadata = {
-  title: "Page Not Found",
-  description:
-    "The page you requested could not be found. Return to the NUTONE homepage to explore our services, process, and portfolio.",
-  robots: {
-    index: false,
-    follow: true,
-  },
+  title: NOT_FOUND_TITLE,
+  description: NOT_FOUND_DESCRIPTION,
+  robots: IS_NON_PROD_DEPLOY
+    ? {
+        index: false,
+        follow: false,
+        nocache: true,
+      }
+    : {
+        index: false,
+        follow: true,
+      },
+  ...buildSocialMetadata({
+    title: `${NOT_FOUND_TITLE} | ${SITE_NAME}`,
+    description: NOT_FOUND_DESCRIPTION,
+  }),
 };
 
 export default function NotFound() {

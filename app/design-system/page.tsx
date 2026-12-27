@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { DesignSystemShowcase } from "@/components/design-system/design-system-showcase";
 
 export const metadata: Metadata = {
-  title: "NUTONE Design System (Dev Only)",
+  title: "Design System (Dev Only)",
   robots: { index: false, follow: false },
 };
 

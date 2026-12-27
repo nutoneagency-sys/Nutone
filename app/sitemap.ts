@@ -12,6 +12,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
   cacheLife("max");
 
+  if (!SITE_URL) {
+    return [];
+  }
+
   return [
     {
       url: SITE_URL,

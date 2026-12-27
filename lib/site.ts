@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import {
   ADDONS,
   MONTHLY_CARE,
-  PRICING_FAQ,
   PROJECT_PRICING,
   type ProjectPricingItem,
 } from "./pricing";
 import { SERVICES } from "./services";
 
-const PLACEHOLDER_SITE_URL = "https://nutone.vercel.app";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function resolveOptionalHttpUrl(raw: string | undefined): string | null {
@@ -37,38 +35,52 @@ export function resolveOptionalText(raw: string | undefined): string | null {
   return value ? value : null;
 }
 
-function resolveSiteUrl(): { url: string; configured: boolean } {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!raw) return { url: PLACEHOLDER_SITE_URL, configured: false };
+function resolveSiteUrl(): string | null {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    (typeof window === "undefined" ? process.env.SITE_URL?.trim() : undefined);
+  if (!raw) return null;
 
   try {
     const parsed = new URL(raw);
+    if (parsed.username || parsed.password) return null;
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-      return { url: PLACEHOLDER_SITE_URL, configured: false };
+      return null;
     }
-    return { url: parsed.origin, configured: true };
+    if (
+      process.env.VERCEL_ENV === "production" &&
+      parsed.protocol !== "https:"
+    ) {
+      return null;
+    }
+    return parsed.origin;
   } catch {
-    return { url: PLACEHOLDER_SITE_URL, configured: false };
+    return null;
   }
 }
 
-const resolvedSite = resolveSiteUrl();
-
-export const SITE_URL = resolvedSite.url;
-export const IS_SITE_URL_CONFIGURED = resolvedSite.configured;
+export const SITE_URL = resolveSiteUrl();
+export const IS_SITE_URL_CONFIGURED = SITE_URL !== null;
 export const IS_NON_PROD_DEPLOY =
   process.env.VERCEL_ENV === "preview" ||
   process.env.VERCEL_ENV === "development" ||
   process.env.NEXT_PUBLIC_NOINDEX === "true";
+
+export function absoluteSiteUrl(path: string): string | null {
+  if (!SITE_URL) return null;
+  if (path === "/" || path === "") return SITE_URL;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${SITE_URL}${normalized}`;
+}
 
 export const SITE_LAST_MODIFIED = "2026-12-25";
 export const SITE_NAME = "NUTONE";
 export const SITE_ALTERNATE_NAME = "New Tone";
 export const SITE_SLOGAN = "THE NEW TONE IN TECHNOLOGY.";
 export const SITE_TAGLINE = "A New Tone to Your Ideas.";
-export const SITE_TITLE = `${SITE_NAME} | Development Agency & Digital Solutions`;
+export const SITE_TITLE = `${SITE_NAME} | Web Development Agency & Digital Solutions`;
 export const SITE_DESCRIPTION =
-  "NUTONE is a hybrid digital agency and creative studio serving Egypt and worldwide with websites, Shopify stores, CMS, web apps, and booking systems.";
+  "NUTONE is a digital agency and web development studio serving businesses in Egypt and worldwide. We build business websites, Shopify stores, CMS platforms, web applications, and custom digital solutions.";
 export const OG_IMAGE_PATH = "/brand/og-image.jpg";
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
@@ -77,34 +89,96 @@ export const OG_IMAGE_ALT =
   "NUTONE — A New Tone to Your Ideas. Hybrid Digital Agency and Creative Studio.";
 export const BRAND_ICON_PNG_PATH = "/brand/nutone-icon-512.png";
 
-export const BASE_OPEN_GRAPH: NonNullable<Metadata["openGraph"]> = {
-  type: "website",
-  locale: "en_US",
-  siteName: SITE_NAME,
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  images: [
-    {
-      url: OG_IMAGE_PATH,
-      width: OG_IMAGE_WIDTH,
-      height: OG_IMAGE_HEIGHT,
-      type: OG_IMAGE_TYPE,
-      alt: OG_IMAGE_ALT,
-    },
-  ],
-};
+export function buildSocialMetadata({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url?: string | null;
+}): {
+  openGraph: NonNullable<Metadata["openGraph"]>;
+  twitter: NonNullable<Metadata["twitter"]>;
+} {
+  const ogImageUrl = absoluteSiteUrl(OG_IMAGE_PATH);
 
-export const BASE_TWITTER: NonNullable<Metadata["twitter"]> = {
-  card: "summary_large_image",
+  return {
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      siteName: SITE_NAME,
+      title,
+      description,
+      ...(url ? { url } : {}),
+      ...(ogImageUrl
+        ? {
+            images: [
+              {
+                url: ogImageUrl,
+                width: OG_IMAGE_WIDTH,
+                height: OG_IMAGE_HEIGHT,
+                type: OG_IMAGE_TYPE,
+                alt: OG_IMAGE_ALT,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: ogImageUrl ? "summary_large_image" : "summary",
+      title,
+      description,
+      ...(ogImageUrl
+        ? {
+            images: [
+              {
+                url: ogImageUrl,
+                alt: OG_IMAGE_ALT,
+              },
+            ],
+          }
+        : {}),
+    },
+  };
+}
+
+export function buildPageMetadata({
+  path,
+  title,
+  description,
+  isHome = false,
+}: {
+  path: string;
+  title: string;
+  description: string;
+  isHome?: boolean;
+}): Metadata {
+  const canonicalUrl = absoluteSiteUrl(path);
+  const fullTitle = isHome ? title : `${title} | ${SITE_NAME}`;
+
+  return {
+    title: isHome ? { absolute: title } : title,
+    description,
+    ...(canonicalUrl ? { alternates: { canonical: canonicalUrl } } : {}),
+    ...buildSocialMetadata({
+      title: fullTitle,
+      description,
+      url: canonicalUrl,
+    }),
+  };
+}
+
+const baseSocial = buildSocialMetadata({
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
-  images: [
-    {
-      url: OG_IMAGE_PATH,
-      alt: OG_IMAGE_ALT,
-    },
-  ],
-};
+});
+
+export const BASE_OPEN_GRAPH: NonNullable<Metadata["openGraph"]> =
+  baseSocial.openGraph;
+
+export const BASE_TWITTER: NonNullable<Metadata["twitter"]> =
+  baseSocial.twitter;
 
 const SERVICE_TYPES_BY_ID: Record<string, string[]> = {
   "web-development": [
@@ -129,12 +203,11 @@ const AREA_SERVED = [
   { "@type": "Place", name: "Worldwide" },
 ] as const;
 
-export function buildHomeJsonLd() {
-  const organizationId = `${SITE_URL}/#organization`;
-  const websiteId = `${SITE_URL}/#website`;
-  const webpageId = `${SITE_URL}/#webpage`;
-  const catalogId = `${SITE_URL}/#services`;
-
+function buildOrganizationNode(
+  siteUrl: string,
+  extra?: { hasOfferCatalogId?: string },
+) {
+  const organizationId = `${siteUrl}/#organization`;
   const contactEmail = resolveOptionalEmail(
     process.env.NEXT_PUBLIC_CONTACT_EMAIL,
   );
@@ -146,43 +219,69 @@ export function buildHomeJsonLd() {
   ].filter((url): url is string => url !== null);
 
   return {
+    "@type": "Organization",
+    "@id": organizationId,
+    name: SITE_NAME,
+    alternateName: SITE_ALTERNATE_NAME,
+    slogan: SITE_SLOGAN,
+    url: siteUrl,
+    description: SITE_DESCRIPTION,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteUrl}${BRAND_ICON_PNG_PATH}`,
+      width: 512,
+      height: 512,
+    },
+    image: {
+      "@type": "ImageObject",
+      url: `${siteUrl}${OG_IMAGE_PATH}`,
+      width: OG_IMAGE_WIDTH,
+      height: OG_IMAGE_HEIGHT,
+    },
+    areaServed: AREA_SERVED,
+    ...(extra?.hasOfferCatalogId
+      ? { hasOfferCatalog: { "@id": extra.hasOfferCatalogId } }
+      : {}),
+    ...(contactEmail ? { email: contactEmail } : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+  };
+}
+
+function buildWebSiteNode(siteUrl: string) {
+  return {
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: SITE_NAME,
+    alternateName: SITE_ALTERNATE_NAME,
+    url: siteUrl,
+    description: SITE_DESCRIPTION,
+    inLanguage: "en",
+    publisher: { "@id": `${siteUrl}/#organization` },
+  };
+}
+
+function buildPrimaryImageNode(siteUrl: string) {
+  return {
+    "@type": "ImageObject",
+    url: `${siteUrl}${OG_IMAGE_PATH}`,
+    width: OG_IMAGE_WIDTH,
+    height: OG_IMAGE_HEIGHT,
+  };
+}
+
+export function buildHomeJsonLd() {
+  if (!SITE_URL) return null;
+
+  const organizationId = `${SITE_URL}/#organization`;
+  const websiteId = `${SITE_URL}/#website`;
+  const webpageId = `${SITE_URL}/#webpage`;
+  const catalogId = `${SITE_URL}/#services`;
+
+  return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": organizationId,
-        name: SITE_NAME,
-        alternateName: SITE_ALTERNATE_NAME,
-        slogan: SITE_SLOGAN,
-        url: SITE_URL,
-        description: SITE_DESCRIPTION,
-        logo: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}${BRAND_ICON_PNG_PATH}`,
-          width: 512,
-          height: 512,
-        },
-        image: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}${OG_IMAGE_PATH}`,
-          width: OG_IMAGE_WIDTH,
-          height: OG_IMAGE_HEIGHT,
-        },
-        areaServed: AREA_SERVED,
-        hasOfferCatalog: { "@id": catalogId },
-        ...(contactEmail ? { email: contactEmail } : {}),
-        ...(sameAs.length > 0 ? { sameAs } : {}),
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        name: SITE_NAME,
-        alternateName: SITE_ALTERNATE_NAME,
-        url: SITE_URL,
-        description: SITE_DESCRIPTION,
-        inLanguage: "en",
-        publisher: { "@id": organizationId },
-      },
+      buildOrganizationNode(SITE_URL, { hasOfferCatalogId: catalogId }),
+      buildWebSiteNode(SITE_URL),
       {
         "@type": "WebPage",
         "@id": webpageId,
@@ -190,23 +289,18 @@ export function buildHomeJsonLd() {
         name: SITE_TITLE,
         description: SITE_DESCRIPTION,
         inLanguage: "en",
+        dateModified: SITE_LAST_MODIFIED,
         isPartOf: { "@id": websiteId },
         about: { "@id": organizationId },
-        primaryImageOfPage: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}${OG_IMAGE_PATH}`,
-          width: OG_IMAGE_WIDTH,
-          height: OG_IMAGE_HEIGHT,
-        },
+        primaryImageOfPage: buildPrimaryImageNode(SITE_URL),
         mainEntity: { "@id": catalogId },
       },
       {
         "@type": "OfferCatalog",
         "@id": catalogId,
         name: "NUTONE Digital Services",
-        itemListElement: SERVICES.map((service, index) => ({
+        itemListElement: SERVICES.map((service) => ({
           "@type": "Offer",
-          position: index + 1,
           itemOffered: {
             "@type": "Service",
             "@id": `${SITE_URL}/#service-${service.id}`,
@@ -233,14 +327,20 @@ function parseStartingPrice(raw: string): number | null {
   return Number.isFinite(numeric) && numeric > 0 ? numeric : null;
 }
 
+/**
+ * Emits WebPage + BreadcrumbList + OfferCatalog + Organization + WebSite for /pricing.
+ * Intentionally omits FAQPage schema to stay aligned with /faq and Google's
+ * restricted FAQPage rich-result eligibility guidelines.
+ */
 export function buildPricingJsonLd() {
+  if (!SITE_URL) return null;
+
   const organizationId = `${SITE_URL}/#organization`;
   const websiteId = `${SITE_URL}/#website`;
   const pageUrl = `${SITE_URL}/pricing`;
   const webpageId = `${pageUrl}#webpage`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const catalogId = `${pageUrl}#offers`;
-  const faqId = `${pageUrl}#faq`;
 
   const projectOffers = PROJECT_PRICING.categories.flatMap((category) =>
     category.items.map((item: ProjectPricingItem) => {
@@ -313,6 +413,7 @@ export function buildPricingJsonLd() {
               "@type": "UnitPriceSpecification",
               price: monthlyPrice,
               priceCurrency: "USD",
+              unitCode: "MON",
               unitText: "MONTH",
             },
           }
@@ -325,27 +426,8 @@ export function buildPricingJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": organizationId,
-        name: SITE_NAME,
-        url: SITE_URL,
-        logo: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}${BRAND_ICON_PNG_PATH}`,
-          width: 512,
-          height: 512,
-        },
-        areaServed: AREA_SERVED,
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        name: SITE_NAME,
-        url: SITE_URL,
-        inLanguage: "en",
-        publisher: { "@id": organizationId },
-      },
+      buildOrganizationNode(SITE_URL),
+      buildWebSiteNode(SITE_URL),
       {
         "@type": "WebPage",
         "@id": webpageId,
@@ -357,12 +439,7 @@ export function buildPricingJsonLd() {
         isPartOf: { "@id": websiteId },
         about: { "@id": organizationId },
         breadcrumb: { "@id": breadcrumbId },
-        primaryImageOfPage: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}${OG_IMAGE_PATH}`,
-          width: OG_IMAGE_WIDTH,
-          height: OG_IMAGE_HEIGHT,
-        },
+        primaryImageOfPage: buildPrimaryImageNode(SITE_URL),
         mainEntity: { "@id": catalogId },
       },
       {
@@ -386,20 +463,8 @@ export function buildPricingJsonLd() {
       {
         "@type": "OfferCatalog",
         "@id": catalogId,
-        name: "NUTONE Website Development Pricing, Add-ons & Monthly Care",
+        name: "NUTONE Digital Development Pricing, Add-ons & Monthly Care",
         itemListElement: [...projectOffers, ...addonOffers, ...careOffers],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": faqId,
-        mainEntity: PRICING_FAQ.items.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
       },
     ],
   };
@@ -416,6 +481,8 @@ export const FAQ_PAGE_DESCRIPTION =
  * government and health sites, so we intentionally omit FAQPage schema here.
  */
 export function buildFaqJsonLd() {
+  if (!SITE_URL) return null;
+
   const organizationId = `${SITE_URL}/#organization`;
   const websiteId = `${SITE_URL}/#website`;
   const pageUrl = `${SITE_URL}/faq`;
@@ -425,27 +492,8 @@ export function buildFaqJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": organizationId,
-        name: SITE_NAME,
-        url: SITE_URL,
-        logo: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}${BRAND_ICON_PNG_PATH}`,
-          width: 512,
-          height: 512,
-        },
-        areaServed: AREA_SERVED,
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        name: SITE_NAME,
-        url: SITE_URL,
-        inLanguage: "en",
-        publisher: { "@id": organizationId },
-      },
+      buildOrganizationNode(SITE_URL),
+      buildWebSiteNode(SITE_URL),
       {
         "@type": "WebPage",
         "@id": webpageId,
@@ -457,12 +505,7 @@ export function buildFaqJsonLd() {
         isPartOf: { "@id": websiteId },
         about: { "@id": organizationId },
         breadcrumb: { "@id": breadcrumbId },
-        primaryImageOfPage: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}${OG_IMAGE_PATH}`,
-          width: OG_IMAGE_WIDTH,
-          height: OG_IMAGE_HEIGHT,
-        },
+        primaryImageOfPage: buildPrimaryImageNode(SITE_URL),
       },
       {
         "@type": "BreadcrumbList",

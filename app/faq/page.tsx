@@ -7,47 +7,36 @@ import { FaqModalProvider } from "@/components/faq/faq-modal-context";
 import { FaqScrollMotion } from "@/components/faq/faq-scroll-motion";
 import { FAQ_CATEGORIES } from "@/lib/faq";
 import {
-  BASE_OPEN_GRAPH,
-  BASE_TWITTER,
   FAQ_PAGE_DESCRIPTION,
   FAQ_PAGE_TITLE,
-  SITE_NAME,
   buildFaqJsonLd,
+  buildPageMetadata,
   serializeJsonLd,
 } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/faq",
   title: FAQ_PAGE_TITLE,
   description: FAQ_PAGE_DESCRIPTION,
-  alternates: {
-    canonical: "/faq",
-  },
-  openGraph: {
-    ...BASE_OPEN_GRAPH,
-    title: `${FAQ_PAGE_TITLE} | ${SITE_NAME}`,
-    description: FAQ_PAGE_DESCRIPTION,
-    url: "/faq",
-  },
-  twitter: {
-    ...BASE_TWITTER,
-    title: `${FAQ_PAGE_TITLE} | ${SITE_NAME}`,
-    description: FAQ_PAGE_DESCRIPTION,
-  },
-};
+});
 
 export default function FaqPage() {
+  const jsonLd = buildFaqJsonLd();
+
   return (
     <main
       id="main-content"
       tabIndex={-1}
       className="relative flex min-h-dvh w-full flex-1 flex-col outline-none"
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(buildFaqJsonLd()),
-        }}
-      />
+      {jsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(jsonLd),
+          }}
+        />
+      ) : null}
       <FaqModalProvider>
         <FaqScrollMotion>
           <FaqHeroSection />

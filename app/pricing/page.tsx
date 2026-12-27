@@ -11,47 +11,36 @@ import { PricingScrollMotion } from "@/components/pricing/pricing-scroll-motion"
 import { ProjectPricingSection } from "@/components/pricing/project-pricing/project-pricing-section";
 import { WhatsIncludedSection } from "@/components/pricing/whats-included/whats-included-section";
 import {
-  BASE_OPEN_GRAPH,
-  BASE_TWITTER,
   PRICING_PAGE_DESCRIPTION,
   PRICING_PAGE_TITLE,
-  SITE_NAME,
+  buildPageMetadata,
   buildPricingJsonLd,
   serializeJsonLd,
 } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/pricing",
   title: PRICING_PAGE_TITLE,
   description: PRICING_PAGE_DESCRIPTION,
-  alternates: {
-    canonical: "/pricing",
-  },
-  openGraph: {
-    ...BASE_OPEN_GRAPH,
-    title: `${PRICING_PAGE_TITLE} | ${SITE_NAME}`,
-    description: PRICING_PAGE_DESCRIPTION,
-    url: "/pricing",
-  },
-  twitter: {
-    ...BASE_TWITTER,
-    title: `${PRICING_PAGE_TITLE} | ${SITE_NAME}`,
-    description: PRICING_PAGE_DESCRIPTION,
-  },
-};
+});
 
 export default function PricingPage() {
+  const jsonLd = buildPricingJsonLd();
+
   return (
     <main
       id="main-content"
       tabIndex={-1}
       className="relative flex min-h-dvh w-full flex-1 flex-col outline-none"
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(buildPricingJsonLd()),
-        }}
-      />
+      {jsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(jsonLd),
+          }}
+        />
+      ) : null}
       <PricingModalProvider>
         <PricingScrollMotion>
           <PricingHeroSection />
