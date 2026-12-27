@@ -66,7 +66,7 @@ export const SITE_NAME = "NUTONE";
 export const SITE_ALTERNATE_NAME = "New Tone";
 export const SITE_SLOGAN = "THE NEW TONE IN TECHNOLOGY.";
 export const SITE_TAGLINE = "A New Tone to Your Ideas.";
-export const SITE_TITLE = `${SITE_NAME} — Hybrid Digital Agency & Creative Studio`;
+export const SITE_TITLE = `${SITE_NAME} | Development Agency & Digital Solutions`;
 export const SITE_DESCRIPTION =
   "NUTONE is a hybrid digital agency and creative studio serving Egypt and worldwide with websites, Shopify stores, CMS, web apps, and booking systems.";
 export const OG_IMAGE_PATH = "/brand/og-image.jpg";
@@ -400,6 +400,87 @@ export function buildPricingJsonLd() {
             text: item.answer,
           },
         })),
+      },
+    ],
+  };
+}
+
+export const FAQ_LAST_MODIFIED = "2026-12-27";
+export const FAQ_PAGE_TITLE = "Web Development FAQs & Project Guide";
+export const FAQ_PAGE_DESCRIPTION =
+  "Answers to common web development FAQs at NUTONE: project process, timelines, pricing basics, revisions, code ownership, hosting, and ongoing support.";
+
+/**
+ * Emits eligible WebPage + BreadcrumbList + Organization + WebSite graph for /faq.
+ * FAQPage rich results are restricted by Google primarily to well-known
+ * government and health sites, so we intentionally omit FAQPage schema here.
+ */
+export function buildFaqJsonLd() {
+  const organizationId = `${SITE_URL}/#organization`;
+  const websiteId = `${SITE_URL}/#website`;
+  const pageUrl = `${SITE_URL}/faq`;
+  const webpageId = `${pageUrl}#webpage`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}${BRAND_ICON_PNG_PATH}`,
+          width: 512,
+          height: 512,
+        },
+        areaServed: AREA_SERVED,
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        name: SITE_NAME,
+        url: SITE_URL,
+        inLanguage: "en",
+        publisher: { "@id": organizationId },
+      },
+      {
+        "@type": "WebPage",
+        "@id": webpageId,
+        url: pageUrl,
+        name: `${FAQ_PAGE_TITLE} | ${SITE_NAME}`,
+        description: FAQ_PAGE_DESCRIPTION,
+        inLanguage: "en",
+        dateModified: FAQ_LAST_MODIFIED,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": organizationId },
+        breadcrumb: { "@id": breadcrumbId },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}${OG_IMAGE_PATH}`,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "FAQ",
+            item: pageUrl,
+          },
+        ],
       },
     ],
   };

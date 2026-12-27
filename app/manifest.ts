@@ -3,11 +3,12 @@ import {
   BRAND_ICON_PNG_PATH,
   SITE_DESCRIPTION,
   SITE_NAME,
+  SITE_TITLE,
 } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_NAME} — Hybrid Digital Agency & Creative Studio`,
+    name: SITE_TITLE,
     short_name: SITE_NAME,
     description: SITE_DESCRIPTION,
     start_url: "/",

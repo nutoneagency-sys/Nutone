@@ -1,4 +1,4 @@
-import { FAQ_INFO, type FooterInfoItem } from "./footer";
+import type { FooterInfoItem } from "./footer";
 
 export interface NavDropOrigin {
   x: number;
@@ -81,10 +81,10 @@ export const SITE_NAV_ITEMS: SiteNavItem[] = [
 
 export const SITE_SECONDARY_NAV_ITEMS: SiteNavLink[] = [
   {
-    kind: "info",
+    kind: "link",
     id: "faq",
     label: "FAQ",
-    info: FAQ_INFO,
+    href: "/faq",
   },
   {
     kind: "link",
@@ -102,6 +102,7 @@ export const SITE_SECONDARY_NAV_ITEMS: SiteNavLink[] = [
  */
 export function resolveActiveNavId(pathname: string | null): string | null {
   if (pathname === "/pricing") return "pricing";
+  if (pathname === "/faq") return "faq";
   if (pathname !== "/") return null;
   if (typeof window === "undefined" || typeof document === "undefined") {
     return "home";

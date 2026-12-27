@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
 import {
+  FAQ_LAST_MODIFIED,
   OG_IMAGE_PATH,
   PRICING_LAST_MODIFIED,
   SITE_LAST_MODIFIED,
@@ -24,6 +25,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: PRICING_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.9,
+      images: [`${SITE_URL}${OG_IMAGE_PATH}`],
+    },
+    {
+      url: `${SITE_URL}/faq`,
+      lastModified: FAQ_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.8,
       images: [`${SITE_URL}${OG_IMAGE_PATH}`],
     },
   ];

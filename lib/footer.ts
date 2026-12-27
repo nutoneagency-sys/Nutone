@@ -199,10 +199,10 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
         scrollTarget: "process",
       },
       {
-        kind: "info",
+        kind: "link",
         id: "faqs",
         label: "FAQs",
-        info: FAQ_INFO,
+        href: "/faq",
       },
       {
         kind: "action",
