@@ -70,7 +70,12 @@ export const FOOTER_CONTACT = {
   locationPlaceholder: "Egypt & International",
 } as const;
 
-const SERVICE_FOOTER_LABELS: Record<string, string> = {};
+const SERVICE_FOOTER_ANCHORS: Record<string, string> = {
+  "web-development": "/services#group-websites",
+  "web-applications": "/services#group-web-apps",
+  "ui-ux-design": "/services#group-ecommerce",
+  "backend-api-integration": "/services#group-business-systems",
+};
 
 export const FAQ_INFO: FooterInfoItem = {
   id: "faqs",
@@ -158,8 +163,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
         kind: "link",
         id: "our-services",
         label: "Services",
-        href: "/#services",
-        scrollTarget: "services",
+        href: "/services",
       },
       {
         kind: "link",
@@ -182,9 +186,8 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     items: SERVICES.map((service) => ({
       kind: "link",
       id: service.id,
-      label: SERVICE_FOOTER_LABELS[service.id] ?? service.title,
-      href: "/#services",
-      scrollTarget: "services",
+      label: service.title,
+      href: SERVICE_FOOTER_ANCHORS[service.id] ?? "/services",
     })),
   },
   {

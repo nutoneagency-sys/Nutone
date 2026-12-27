@@ -6,6 +6,7 @@ import {
   type ProjectPricingItem,
 } from "./pricing";
 import { SERVICES } from "./services";
+import { ALL_DETAILED_SERVICES } from "./services-page";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -524,6 +525,87 @@ export function buildFaqJsonLd() {
             item: pageUrl,
           },
         ],
+      },
+    ],
+  };
+}
+
+export const SERVICES_LAST_MODIFIED = "2026-12-27";
+export const SERVICES_PAGE_TITLE =
+  "Web Development Services: Websites, Shopify & Web Apps";
+export const SERVICES_PAGE_DESCRIPTION =
+  "Explore NUTONE's web development services, from business websites and Shopify stores to custom web applications, MVPs, and business management systems.";
+
+/**
+ * Emits WebPage + BreadcrumbList + OfferCatalog (11 Service entities) +
+ * Organization + WebSite for /services. Intentionally omits FAQPage schema to
+ * stay aligned with /faq and /pricing and Google's restricted FAQPage
+ * rich-result eligibility guidelines.
+ */
+export function buildServicesJsonLd() {
+  if (!SITE_URL) return null;
+
+  const organizationId = `${SITE_URL}/#organization`;
+  const websiteId = `${SITE_URL}/#website`;
+  const pageUrl = `${SITE_URL}/services`;
+  const webpageId = `${pageUrl}#webpage`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const catalogId = `${pageUrl}#catalog`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationNode(SITE_URL, { hasOfferCatalogId: catalogId }),
+      buildWebSiteNode(SITE_URL),
+      {
+        "@type": "WebPage",
+        "@id": webpageId,
+        url: pageUrl,
+        name: `${SERVICES_PAGE_TITLE} | ${SITE_NAME}`,
+        description: SERVICES_PAGE_DESCRIPTION,
+        inLanguage: "en",
+        dateModified: SERVICES_LAST_MODIFIED,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": organizationId },
+        breadcrumb: { "@id": breadcrumbId },
+        primaryImageOfPage: buildPrimaryImageNode(SITE_URL),
+        mainEntity: { "@id": catalogId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "OfferCatalog",
+        "@id": catalogId,
+        name: "NUTONE Digital Development Services",
+        itemListElement: ALL_DETAILED_SERVICES.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": `${pageUrl}#service-${service.id}`,
+            name: service.title,
+            description: service.whatItIs,
+            serviceType: service.serviceType,
+            provider: { "@id": organizationId },
+            areaServed: AREA_SERVED,
+            url: `${pageUrl}#${service.id}`,
+          },
+        })),
       },
     ],
   };

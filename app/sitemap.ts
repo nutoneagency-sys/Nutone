@@ -4,6 +4,7 @@ import {
   FAQ_LAST_MODIFIED,
   OG_IMAGE_PATH,
   PRICING_LAST_MODIFIED,
+  SERVICES_LAST_MODIFIED,
   SITE_LAST_MODIFIED,
   SITE_URL,
 } from "@/lib/site";
@@ -22,6 +23,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: SITE_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 1,
+      images: [`${SITE_URL}${OG_IMAGE_PATH}`],
+    },
+    {
+      url: `${SITE_URL}/services`,
+      lastModified: SERVICES_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.95,
       images: [`${SITE_URL}${OG_IMAGE_PATH}`],
     },
     {

@@ -59,8 +59,7 @@ export const SITE_NAV_ITEMS: SiteNavItem[] = [
     id: "services",
     index: "03",
     label: "Services",
-    href: "/#services",
-    scrollTarget: "services",
+    href: "/services",
   },
   {
     kind: "link",
@@ -101,6 +100,7 @@ export const SITE_SECONDARY_NAV_ITEMS: SiteNavLink[] = [
  * stay active through intermediate sections until the next nav target enters.
  */
 export function resolveActiveNavId(pathname: string | null): string | null {
+  if (pathname === "/services") return "services";
   if (pathname === "/pricing") return "pricing";
   if (pathname === "/faq") return "faq";
   if (pathname !== "/") return null;
